@@ -613,10 +613,7 @@ function handleTurn(isUserTurn){
 		// Use handleDamage to apply damage and spray effects
 		handleDamage(ability, character, enemy);
 		
-		//temp
 		playAbilitySplash(character, ability);
-		handleDamage(ability, character, enemy);
-		//temp
 	
 		handleSpecialAbilityCleanup();
 
@@ -666,6 +663,14 @@ function preparePlayerTurn(){
 function handleWin(){
 	// Handle win condition
 	
+	//Progress to narrative room
+	if (hasNarrativeSceneRemaining()) {
+	    room_goto(narrative_room);
+	}
+	else {
+
+	    room_goto(map_room);
+	}
 }
 
 function handleLose(){

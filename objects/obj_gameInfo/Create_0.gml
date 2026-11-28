@@ -1,3 +1,4 @@
+show_debug_message("GAMEINFO CREATE START");
 kindling = 60;
 
 // General Game Information
@@ -377,6 +378,14 @@ characterSprites = {
     condemned: spr_condemnedIdle,
     lamplighter: spr_lamplighterIdle
 };
+	
+dialogueSprites = {
+    nonSpecific: spr_placeholderHeadshot,
+    woodsman: spr_woodsmanIdle,
+    apprentice: spr_apprenticeIdle,
+    condemned: spr_condemnedIdle,
+    lamplighter: spr_lamplighterIdle
+};
 
 headshotSprites = {
     nonSpecific: spr_placeholderHeadshot,
@@ -523,3 +532,79 @@ playerTeam = {
 
 // Should start as undefined and be changed when you select a village in the menu
 currentVillage = "loamvale";
+
+storyRoutes = {
+    apprentice : "apprentice",
+    woodsman : "woodsman",
+    condemned : "condemned",
+    lamplighter : "lamplighter"
+};
+
+// Scenes
+storyScenes = {
+
+    apprentice : [
+
+        [
+            {
+                name: "Apprentice",
+                msg: "Scene 1 Line 1"
+            },
+
+            {
+                name: "Apprentice",
+                msg: "Scene 1 Line 2"
+            }
+        ],
+
+        [
+            {
+                name: "Apprentice",
+                msg: "Scene 2 Line 1"
+            },
+
+            {
+                name: "Apprentice",
+                msg: "Scene 2 Line 2"
+            }
+        ]
+    ],
+
+    woodsman : [
+
+        [
+            {
+                name: "Woodsman",
+                msg: "Woodsman Scene 1"
+            }
+        ]
+    ],
+
+    condemned : [
+
+        [
+            {
+                name: "Condemned",
+                msg: "Condemned Scene 1"
+            }
+        ]
+    ],
+
+    lamplighter : [
+
+        [
+            {
+                name: "Lamplighter",
+                msg: "Lamplighter Scene 1"
+            }
+        ]
+    ]
+};
+
+
+// Narrative progression.
+storyRoute = "apprentice";
+storySceneIndex = 0;
+
+show_debug_message("GAMEINFO CREATE END");
+show_debug_message("storyRoute = " + storyRoute);
