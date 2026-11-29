@@ -728,6 +728,16 @@ function handleWin(){
         complete_level(_level_id);
     }
 
+	// Handle win condition
+	
+	//Progress to narrative room
+	if (hasNarrativeSceneRemaining()) {
+	    room_goto(narrative_room);
+	}
+	else {
+
+	    room_goto(map_room);
+	}
 }
 
 function handleLose(){
