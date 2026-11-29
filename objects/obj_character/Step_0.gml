@@ -28,7 +28,10 @@ else{
 }
 
 if (selected &&!renderedAbilities && (!obj_battleController.isHovering || obj_battleController.hoveredInfo == info)){
-    if (!isEnemy && obj_battleController.isPlayerTurn){
+    if (!isEnemy && obj_battleController.isPlayerTurn && (
+        is_undefined(obj_battleController.supportedCharacter)
+        || obj_battleController.supportedCharacter.instance != id
+    )){
         // Display all character abilities and make them clickable.
         var count = instance_number(obj_abilityImage);
         for (var i = 0; i < count; i++){
