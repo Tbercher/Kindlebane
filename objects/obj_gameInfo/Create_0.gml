@@ -514,6 +514,17 @@ villages = {
             characters.lamplighter,
         ],
     },
+	/// @doc-villages-village Boss
+    boss: {
+        name: "Boss Lair",
+        conquered: false,
+        team: [
+            characters.condemned,
+            characters.lamplighter,
+            characters.woodsman,
+            characters.apprentice,
+        ],
+    },
 };
 
 // Game Save Info
@@ -524,3 +535,7 @@ playerTeam = {
 
 // Should start as undefined and be changed when you select a village in the menu
 currentVillage = "loamvale";
+
+if (!variable_global_exists("levels")) {
+	init_level_data();
+}
