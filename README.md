@@ -1,10 +1,7 @@
 # Kindlebane
 
-Credits.
-Trevor Bercher
-Josiah Blanding
-Alex Hsieh
-Sam Lucas
+Credits:
+Trevor Bercher, Josiah Blanding, Alex Hsieh, Sam Lucas
 
 
 # Guide
