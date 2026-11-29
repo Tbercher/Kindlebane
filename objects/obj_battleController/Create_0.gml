@@ -13,6 +13,7 @@ enemyTurnSlot = 0;
 playerTurnSlot = 0;
 aiTurnStarted = false;
 hasWon = undefined;
+winHandled = false;
 charactersWithLingeringEffects = [];
 historicalAITurnSelectionTimer = room_speed / 6;
 historicalAITurnDecisionTimer = room_speed;

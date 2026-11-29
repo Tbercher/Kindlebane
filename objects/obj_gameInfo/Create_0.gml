@@ -1,3 +1,8 @@
+if (instance_number(obj_gameInfo) > 1) {
+    instance_destroy();
+    exit;
+}
+
 kindling = 60;
 
 // General Game Information
