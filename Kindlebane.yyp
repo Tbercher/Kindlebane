@@ -115,6 +115,7 @@
   "RoomOrderNodes":[
     {"roomId":{"name":"map_room","path":"rooms/map_room/map_room.yy",},},
     {"roomId":{"name":"battle_room","path":"rooms/battle_room/battle_room.yy",},},
+    {"roomId":{"name":"narrative_room","path":"rooms/narrative_room/narrative_room.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
