@@ -1,7 +1,7 @@
 function findTauntors(team){
-	tauntors = [];
+	var tauntors = [];
 	for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
-		if (team[characterIndex].instance.isTaunting){
+		if (!is_undefined(team[characterIndex]) && instance_exists(team[characterIndex].instance) && team[characterIndex].instance.isTaunting){
 			array_push(tauntors, team[characterIndex].instance);
 		}
 	}
@@ -28,6 +28,7 @@ function highlightTeam(team, enabled){
 	){
 		// Highlight only the allies that can be healed
 		for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
+			if (is_undefined(team[characterIndex]) || !instance_exists(team[characterIndex].instance)) continue;
 			var currentCharacter = team[characterIndex].instance;
 			if (!currentCharacter.isEnemy && currentCharacter.newHealth < currentCharacter.character.myHealth){
 				currentCharacter.clickable = enabled;
@@ -43,6 +44,7 @@ function highlightTeam(team, enabled){
 	){
 		// Highlight all allies
 		for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
+			if (is_undefined(team[characterIndex]) || !instance_exists(team[characterIndex].instance)) continue;
 			var currentCharacter = team[characterIndex].instance;
 			if (!currentCharacter.isEnemy){
 				currentCharacter.clickable = enabled;
@@ -52,24 +54,25 @@ function highlightTeam(team, enabled){
 		}
 		return;
 	}
-
 	else if (!is_undefined(characterSelected) 
 	&& !is_undefined(abilitySelected)
 	&& abilitySelected.name == "Vigorate"
 	){
 		// Highlight no one
 		for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
+			if (is_undefined(team[characterIndex]) || !instance_exists(team[characterIndex].instance)) continue;
 			team[characterIndex].instance.clickable = false;
 		}
 		return;
 	}
 
 	var isTaunted = false;
-	if (!is_undefined(obj_battleController.characterSelected)){
+	if (!is_undefined(obj_battleController.characterSelected) && instance_exists(obj_battleController.characterSelected.instance)){
 		isTaunted = obj_battleController.characterSelected.instance.isTaunted;
 	}
 	if (isTaunted){
 		for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
+			if (is_undefined(team[characterIndex]) || !instance_exists(team[characterIndex].instance)) continue;
 			var currentCharacter = team[characterIndex].instance;
 			if (!currentCharacter.isTaunting){
 				currentCharacter.clickable = false;
@@ -81,6 +84,7 @@ function highlightTeam(team, enabled){
 	}
 	else{
 		for (var characterIndex = 0; characterIndex < array_length(team); characterIndex++){
+			if (is_undefined(team[characterIndex]) || !instance_exists(team[characterIndex].instance)) continue;
 			team[characterIndex].instance.clickable = enabled;
 		}
 	}
@@ -97,8 +101,8 @@ function chooseCharacter(playerTurn){
 			
 	}
 	for (var characterIndex = 0; characterIndex < array_length(team.squad); characterIndex++){
-			continue;
-			// Highlight characters
+		continue;
+		// Highlight characters
 	}
 	// Ungray UI selectors
 			
@@ -115,66 +119,75 @@ function handleSelection(){
 			window_set_cursor(cr_handpoint);
 			clickFunction(hoveredClickable);
 		}
-		
 	}
-	function handleCharacterAndAbilityClick(hoveredClickable){
-			if (mouse_check_button_pressed(mb_left)) {
-				// Clickable is an enemy character
-				if (hoveredClickable.object_index == obj_character
-					&& hoveredClickable.isEnemy
-					&& !is_undefined(obj_battleController.characterSelected)
-    				&& !is_undefined(obj_battleController.abilitySelected)
-					) {
-					// If there is already an enemy selected, deselect it
-					if (!is_undefined(obj_battleController.enemySelected)
-						&& obj_battleController.enemySelected.instance != hoveredClickable) {
-						obj_battleController.enemySelected.instance.selected = false;
-					}
 
-					hoveredClickable.selected = true;
-					obj_battleController.enemySelected = hoveredClickable.character;
+	function handleCharacterAndAbilityClick(hoveredClickable){
+		if (mouse_check_button_pressed(mb_left)) {
+			// Clickable is an enemy character
+			if (hoveredClickable.object_index == obj_character
+				&& hoveredClickable.isEnemy
+				&& !is_undefined(obj_battleController.characterSelected)
+				&& !is_undefined(obj_battleController.abilitySelected)
+				) {
+				// If there is already an enemy selected, deselect it
+				if (!is_undefined(obj_battleController.enemySelected)
+					&& instance_exists(obj_battleController.enemySelected.instance)
+					&& obj_battleController.enemySelected.instance != hoveredClickable) {
+					obj_battleController.enemySelected.instance.selected = false;
 				}
 
-				// Is either a player character a not a character at all like an ability image
-				if (hoveredClickable.object_index != obj_character || !hoveredClickable.isEnemy){
-					// clickable is an ability image object
-					if (hoveredClickable.object_index == obj_abilityImage){
-						obj_battleController.abilitySelected = hoveredClickable.ability;
-						if (obj_battleController.abilitySelected.name == "Heal"
-						|| obj_battleController.abilitySelected.name == "Enhance"
-						|| obj_battleController.abilitySelected.name == "Vigorate"
-						) {
-							if (!is_undefined(obj_battleController.enemySelected)){
+				hoveredClickable.selected = true;
+				obj_battleController.enemySelected = hoveredClickable.character;
+			}
+
+			// Is either a player character or not a character at all like an ability image
+			if (hoveredClickable.object_index != obj_character || !hoveredClickable.isEnemy){
+				// clickable is an ability image object
+				if (hoveredClickable.object_index == obj_abilityImage){
+					obj_battleController.abilitySelected = hoveredClickable.ability;
+					if (obj_battleController.abilitySelected.name == "Heal"
+					|| obj_battleController.abilitySelected.name == "Enhance"
+					|| obj_battleController.abilitySelected.name == "Vigorate"
+					) {
+						if (!is_undefined(obj_battleController.enemySelected)){
+							if (instance_exists(obj_battleController.enemySelected.instance)){
 								obj_battleController.enemySelected.instance.selected = false;
-								obj_battleController.enemySelected = undefined;
 							}
-							if (!is_undefined(obj_battleController.supportedCharacter)){
-								obj_battleController.supportedCharacter.instance.selected = false;
-								obj_battleController.supportedCharacter = undefined;
-							}
-							highlightTeam(obj_battleController.playerTeam.members, true);
+							obj_battleController.enemySelected = undefined;
 						}
-						else{
-							if (!is_undefined(obj_battleController.enemySelected)){
-								obj_battleController.enemySelected.instance.selected = false;
-								obj_battleController.enemySelected = undefined;
-							}
-							if (!is_undefined(obj_battleController.supportedCharacter)){
+						if (!is_undefined(obj_battleController.supportedCharacter)){
+							if (instance_exists(obj_battleController.supportedCharacter.instance)){
 								obj_battleController.supportedCharacter.instance.selected = false;
-								obj_battleController.supportedCharacter = undefined;
 							}
+							obj_battleController.supportedCharacter = undefined;
+						}
+						highlightTeam(obj_battleController.playerTeam.members, true);
+					}
+					else{
+						if (!is_undefined(obj_battleController.enemySelected)){
+							if (instance_exists(obj_battleController.enemySelected.instance)){
+								obj_battleController.enemySelected.instance.selected = false;
+							}
+							obj_battleController.enemySelected = undefined;
+						}
+						if (!is_undefined(obj_battleController.supportedCharacter)){
+							if (instance_exists(obj_battleController.supportedCharacter.instance)){
+								obj_battleController.supportedCharacter.instance.selected = false;
+							}
+							obj_battleController.supportedCharacter = undefined;
 						}
 					}
-					// clickable is a player character object
-					else if (hoveredClickable.object_index == obj_character
-					&& !hoveredClickable.isEnemy && (is_undefined(obj_battleController.abilitySelected) || (obj_battleController.abilitySelected.name != "Heal" && obj_battleController.abilitySelected.name != "Enhance" && obj_battleController.abilitySelected.name != "Vigorate"))) {
+				}
+				// clickable is a player character object
+				else if (hoveredClickable.object_index == obj_character
+				&& !hoveredClickable.isEnemy && (is_undefined(obj_battleController.abilitySelected) || (obj_battleController.abilitySelected.name != "Heal" && obj_battleController.abilitySelected.name != "Enhance" && obj_battleController.abilitySelected.name != "Vigorate"))) {
 					hoveredClickable.selected = true;
 
 					// Unhighlight the enemy characters until an ability is selected
 					highlightTeam(obj_battleController.village.team, false);
 
 					// if there is an enemy selected while clicking on a player character
-					if (!is_undefined(obj_battleController.enemySelected)) {
+					if (!is_undefined(obj_battleController.enemySelected) && instance_exists(obj_battleController.enemySelected.instance)) {
 						obj_battleController.enemySelected.instance.selected = false;
 					}
 
@@ -185,15 +198,16 @@ function handleSelection(){
 					&& !hoveredClickable.isEnemy && !is_undefined(obj_battleController.abilitySelected)
 					&& (obj_battleController.abilitySelected.name == "Heal" || obj_battleController.abilitySelected.name == "Enhance" || obj_battleController.abilitySelected.name == "Vigorate")) {
 					obj_battleController.supportedCharacter = hoveredClickable.character;
-					obj_battleController.enemySelected = obj_battleController.supportedCharacter
+					obj_battleController.enemySelected = obj_battleController.supportedCharacter;
 					highlightTeam(obj_battleController.playerTeam.members, false);
 				}
 				else{
 					obj_battleController.abilitySelected = undefined;
 				}
-				}	
-	    }
+			}	
+		}
 	}
+
 	function handleRawButtonClick(hoveredClickable){
 		if (mouse_check_button_pressed(mb_left)) {
 			with(hoveredClickable){
@@ -202,7 +216,7 @@ function handleSelection(){
 		}
 	}
 
-	//Reset all clickables' hovered variable
+	// Reset all clickables' hovered variable
 	with (obj_clickable){
 		hovered = false;
 	}
@@ -216,7 +230,7 @@ function handleSelection(){
 
 		// Get all instances of obj_clickable under the mouse cursor
 		var hitCount = collision_point_list(
-        	mouse_x, mouse_y, obj_clickable, true, true, hitList, false
+			mouse_x, mouse_y, obj_clickable, true, true, hitList, false
 		);
 		
 		// Set hoveredClickable to noone initially. If we find a valid clickable obj then we will set it to that instance.
@@ -237,9 +251,9 @@ function handleSelection(){
 	
 	// If the object is a character or an ability
 	if (hoveredClickable != noone && object_is_ancestor(hoveredClickable.object_index, obj_clickable) && variable_instance_exists(hoveredClickable, "info")) {
-		obj_battleController.hoveredInfo = hoveredClickable.info
+		obj_battleController.hoveredInfo = hoveredClickable.info;
 		if (hoveredClickable.object_index == obj_character && !hoveredClickable.isEnemy) {
-			obj_battleController.hoveredStats = hoveredClickable.stats
+			obj_battleController.hoveredStats = hoveredClickable.stats;
 			obj_headshotImage.sprite_index = hoveredClickable.character.headshot;
 		}
 		obj_battleController.isHovering = true;
@@ -266,24 +280,26 @@ function handleSelection(){
 
 function getNeighbors(instance){
 	var neighbors = [];
+	if (!instance_exists(instance)) return neighbors;
+
 	var team = instance.isEnemy ? obj_battleController.village.team : obj_battleController.playerTeam.members;
 	// Find the neighboring enemies for spray
-	var currentIndex = -1
+	var currentIndex = -1;
 	for (var i = 0; i < array_length(team); i++) {
-        if (team[i].instance == instance) {
-            currentIndex = i;
-            break;
-        }
-    }
+		if (!is_undefined(team[i]) && team[i].instance == instance) {
+			currentIndex = i;
+			break;
+		}
+	}
 
 	if (currentIndex == -1){
 		return neighbors;
 	}
 
-	if (currentIndex > 0 && team[currentIndex - 1] != undefined){
+	if (currentIndex > 0 && team[currentIndex - 1] != undefined && instance_exists(team[currentIndex - 1].instance)){
 		array_push(neighbors, currentIndex - 1);
 	}
-	if (currentIndex < array_length(team) - 1 && team[currentIndex + 1] != undefined){
+	if (currentIndex < array_length(team) - 1 && team[currentIndex + 1] != undefined && instance_exists(team[currentIndex + 1].instance)){
 		array_push(neighbors, currentIndex + 1);
 	}
 	return neighbors;
@@ -313,7 +329,7 @@ function calculateDamage(ability, attacker, defender, multiplier){
 	var physicalSpray = ability.spray * physicalRatio * multiplier;
 	var magicalSpray = ability.spray * magicalRatio * multiplier;
 	var defenseNegator = defender.instance.loweredDefenseTurns > 0 ? 0 : 1;
-	var clampedDamage = max(((physicalDamage * multiplier) - (defender.defense * defenseNegator)), 0) + max(((magicalDamage * multiplier) - (defender.magicDefense * defenseNegator)), 0)
+	var clampedDamage = max(((physicalDamage * multiplier) - (defender.defense * defenseNegator)), 0) + max(((magicalDamage * multiplier) - (defender.magicDefense * defenseNegator)), 0);
 
 	return {
 		damage: clampedDamage,
@@ -324,16 +340,19 @@ function calculateDamage(ability, attacker, defender, multiplier){
 }
 
 function calculateSprayDamage(ability, attacker, defender){
-	var normalizedPhysicalSpray = calculateDamage(ability, attacker, defender, attacker.instance.attackBuff).spray * calculateDamage(ability, attacker, defender, attacker.instance.attackBuff).physicalRatio;
-	var normalizedMagicalSpray = calculateDamage(ability, attacker, defender, attacker.instance.attackBuff).spray * calculateDamage(ability, attacker, defender, attacker.instance.attackBuff).magicalRatio;
+	var damageData = calculateDamage(ability, attacker, defender, attacker.instance.attackBuff);
+	var normalizedPhysicalSpray = damageData.spray * damageData.physicalRatio;
+	var normalizedMagicalSpray = damageData.spray * damageData.magicalRatio;
 	var defenseNegator = defender.instance.loweredDefenseTurns > 0 ? 0 : 1;
 
 	var damage = (max((normalizedPhysicalSpray * attacker.attack) - (defender.defense * defenseNegator), 0)) + (max((normalizedMagicalSpray * attacker.magicAttack) - (defender.magicDefense * defenseNegator), 0));
 
-	return damage
+	return damage;
 }
 
 function handleDamage(ability, attacker, defender){
+	if (is_undefined(ability) || is_undefined(attacker) || !instance_exists(attacker.instance)) return;
+
 	// Decrement kindling for ultimates
 	if (variable_struct_exists(ability, "isUltimate") && ability.isUltimate){
 		obj_gameInfo.kindling = max(0, obj_gameInfo.kindling - ability.cost);
@@ -343,14 +362,18 @@ function handleDamage(ability, attacker, defender){
 
 	// Heal
 	if (variable_struct_exists(ability, "isHeal") && ability.isHeal){
-		defender.instance.newHealth = min(defender.myHealth, defender.instance.newHealth + ability.healAmount);
+		if (!is_undefined(defender) && instance_exists(defender.instance)){
+			defender.instance.newHealth = min(defender.myHealth, defender.instance.newHealth + ability.healAmount);
+		}
 		return;
 	}
 
 	// Vigorate
 	if (variable_struct_exists(ability, "isVigorate") && ability.isVigorate){
 		for (var i = 0; i < array_length(obj_battleController.playerTeam.members); i++){
+			if (is_undefined(obj_battleController.playerTeam.members[i])) continue;
 			var ally = obj_battleController.playerTeam.members[i].instance;
+			if (!instance_exists(ally)) continue;
 			ally.newHealth = min(ally.character.myHealth, ally.newHealth + ability.healAmount);
 		}
 		// Reduce user's health by 70%
@@ -360,10 +383,14 @@ function handleDamage(ability, attacker, defender){
 	
 	// Enhance: Buffs a single ally's damage for 2 turns. // 1 means 2 in this situation since it doesn't get decremented at the end of the current turn
 	if (variable_struct_exists(ability, "isEnhance") && ability.isEnhance){
-		defender.instance.attackBuff = 2;
-		defender.instance.attackBuffRounds = 1;
+		if (!is_undefined(defender) && instance_exists(defender.instance)){
+			defender.instance.attackBuff = 2;
+			defender.instance.attackBuffRounds = 1;
+		}
 		return;
 	}
+
+	if (is_undefined(defender) || !instance_exists(defender.instance)) return;
 
 	// CAUTION: Whatever you set here for turn counts will be cleaned up immediately after the turn so if you intend an effect to linger for say, 3 turns after this one, set the value to 4. Round based effects are not affected.
 
@@ -378,7 +405,6 @@ function handleDamage(ability, attacker, defender){
 			array_push(obj_battleController.charactersWithLingeringEffects, defender.instance);
 		}
 	}
-
 
 	// Reckless Strike: Deals massive physical damage to a single enemy while lowering its defences for 1 turn.
 	if (variable_struct_exists(ability, "lowersDefense") && ability.lowersDefense){
@@ -398,7 +424,9 @@ function handleDamage(ability, attacker, defender){
 	if (variable_struct_exists(ability, "tauntsAll") && ability.tauntsAll){
 		// Apply taunt to all enemies
 		for (var i = 0; i < array_length(obj_battleController.village.team); i++){
+			if (is_undefined(obj_battleController.village.team[i])) continue;
 			var enemy = obj_battleController.village.team[i].instance;
+			if (!instance_exists(enemy)) continue;
 			enemy.tauntedRounds = 2;
 			enemy.isTaunted = true;
 			enemy.tauntor = attacker.instance;
@@ -455,26 +483,39 @@ function handleDamage(ability, attacker, defender){
 	// -------------------------------- END
 
 	// Actual damage handling
-	
-	// Defense is already negated for main defender. Just need to apply it to neighbors if necessary.
-	var defenseNegator = defender.instance.loweredDefenseTurns > 0 ? 0 : 1;
-
 	defender.instance.newHealth -= calculateDamage(ability, attacker, defender, attacker.instance.attackBuff).damage;
 	var neighbors = getNeighbors(defender.instance);
 	for (var i = 0; i < array_length(neighbors); i++){
 		var neighbor = defender.instance.isEnemy ? obj_battleController.village.team[neighbors[i]] : obj_battleController.playerTeam.members[neighbors[i]];
 
-		if (neighbor != undefined){
+		if (neighbor != undefined && instance_exists(neighbor.instance)){
 			neighbor.instance.newHealth -= calculateSprayDamage(ability, attacker, neighbor);
 		}
 	}
-
 }
 
 function applyLingeringEffects(){
 	if (array_length(obj_battleController.charactersWithLingeringEffects) != 0){
 		for (var i = 0; i < array_length(obj_battleController.charactersWithLingeringEffects); i++){
 			var characterInstance = obj_battleController.charactersWithLingeringEffects[i];
+
+			// Remove destroyed instances from the lingering effects array so it doesn't crash
+			if (is_undefined(characterInstance) || !instance_exists(characterInstance)){
+				array_delete(obj_battleController.charactersWithLingeringEffects, i, 1);
+				i--;
+				continue;
+			}
+
+			// If the character is already dead (pending destruction), clear the effect and skip
+			if (characterInstance.newHealth <= 0){
+				characterInstance.isBleeding = false;
+				characterInstance.isBurning = false;
+				characterInstance.lingeringEffectDamage = 0;
+				array_delete(obj_battleController.charactersWithLingeringEffects, i, 1);
+				i--;
+				continue;
+			}
+
 			if (characterInstance.delayedEffectTurns > 0){
 				characterInstance.delayedEffectTurns -= 1;
 				continue;
@@ -504,50 +545,51 @@ function handleSpecialAbilityCleanup(){
 	applyLingeringEffects();
 
 	// Decrement any turn based (not round based) specialAbility durations for all characters
-		for (var i = 0; i < array_length(getAllCharacters()); i++){
-			var characterInstance = getAllCharacters()[i].instance;
+	var allCharacters = getAllCharacters();
+	for (var i = 0; i < array_length(allCharacters); i++){
+		if (is_undefined(allCharacters[i])) continue;
+		var characterInstance = allCharacters[i].instance;
+		if (!instance_exists(characterInstance)) continue;
 
-			// Reckless Strike: Deals massive physical damage to one enemy and lowers its defences for 1 turn.
-			if (characterInstance.loweredDefenseTurns > 0){
-				characterInstance.loweredDefenseTurns -= 1;
-			}
-
+		// Reckless Strike: Deals massive physical damage to one enemy and lowers its defences for 1 turn.
+		if (characterInstance.loweredDefenseTurns > 0){
+			characterInstance.loweredDefenseTurns -= 1;
 		}
+	}
 	
 	// Round based cleanup
 	// Counter: Readies a defensive stance and increases next turn's physical damage based on attacks received.
 
-	var attacker = obj_battleController.characterSelected
+	var attacker = obj_battleController.characterSelected;
 	var defender = obj_battleController.enemySelected;
 
-	if (attacker.instance.increasedDefenseRounds > 0){
-		attacker.instance.increasedDefenseRounds -= 1;
+	if (!is_undefined(attacker) && instance_exists(attacker.instance)){
+		if (attacker.instance.increasedDefenseRounds > 0){
+			attacker.instance.increasedDefenseRounds -= 1;
+		}
+
+		// Attack buff is actually used in the handleDamage calculation while I took a better approach for defense. We instead increase the defense in the character struct based on increasedDefenseRounds.
+		if (attacker.instance.attackBuffRounds > 0){
+			attacker.instance.attackBuffRounds -= 1;
+		}
+		else {
+			attacker.instance.attackBuff = 1;
+		}
+
+		// Taunt: Taunts one enemy and reduces all damage taken for 2 turns.
+		if (attacker.instance.isTaunted && attacker.instance.tauntedRounds > 0){
+			attacker.instance.tauntedRounds -= 1;
+		}
 	}
 
-	// Attack buff is actually used in the handleDamage calculation while I took a better approach for defense. We instead increase the defense in the character struct based on increasedDefenseRounds.
-	if (attacker.instance.attackBuffRounds > 0){
-		attacker.instance.attackBuffRounds -= 1;
+	if (!is_undefined(defender) && instance_exists(defender.instance)
+	&& defender.instance.isTaunting && defender.instance.tauntingRounds > 0){
+		defender.instance.tauntingRounds -= 1;
 	}
-
-	else {
-		attacker.instance.attackBuff = 1
-	}
-	
 
 	// Battle Cry: Taunts all enemies and reduces their damage.
 	// The portion of this ability that uses taunt effects has its cleanup handled in the taunt portion. Defense cleanup handled in counter portion
 	// -----------------------
-
-	// Taunt: Taunts one enemy and reduces all damage taken for 2 turns.
-	if (attacker.instance.isTaunted && attacker.instance.tauntedRounds > 0){
-		attacker.instance.tauntedRounds -= 1;
-	}
-
-	if (!is_undefined(defender) && instance_exists(defender.instance)
-    && defender.instance.isTaunting && defender.instance.tauntingRounds > 0){
-		defender.instance.tauntingRounds -= 1;
-	}
-
 	// Fire Ball: Deals magic damage to one enemy and causes Burn.
 	// Handled by lingering effects
 	// -----------------------------
@@ -611,9 +653,8 @@ function handleTurn(isUserTurn){
 		var character = obj_battleController.characterSelected;
 
 		// Use handleDamage to apply damage and spray effects
-		handleDamage(ability, character, enemy);
-		
 		playAbilitySplash(character, ability);
+		handleDamage(ability, character, enemy);
 	
 		handleSpecialAbilityCleanup();
 
@@ -637,22 +678,22 @@ function handleTurn(isUserTurn){
 function handleAutoCharacterSelection(){
 	var playerCount = array_length(obj_battleController.playerTeam.members);
 
-    if (playerCount <= 0) {
-        obj_battleController.isPlayerTurn = false;
-        obj_battleController.alarm[0] = -1;
-        obj_battleController.alarm[1] = -1;
-        return;
-    }
+	if (playerCount <= 0) {
+		obj_battleController.isPlayerTurn = false;
+		obj_battleController.alarm[0] = -1;
+		obj_battleController.alarm[1] = -1;
+		return;
+	}
 
-    obj_battleController.playerTurnSlot = clamp(
-        obj_battleController.playerTurnSlot,
-        0,
-        playerCount - 1
-    );
+	obj_battleController.playerTurnSlot = clamp(
+		obj_battleController.playerTurnSlot,
+		0,
+		playerCount - 1
+	);
 
-    var characterInstance = obj_battleController.playerTeam.members[obj_battleController.playerTurnSlot].instance;
+	var characterInstance = obj_battleController.playerTeam.members[obj_battleController.playerTurnSlot].instance;
 
-    selectCharacter(characterInstance);
+	selectCharacter(characterInstance);
 }
 
 function preparePlayerTurn(){
@@ -661,6 +702,32 @@ function preparePlayerTurn(){
 }
 
 function handleWin(){
+    if (obj_battleController.winHandled) {
+        return;
+    }
+    obj_battleController.winHandled = true;
+
+    obj_battleController.alarm[0] = -1;
+    obj_battleController.alarm[1] = -1;
+    window_set_cursor(cr_default);
+
+    // Complete the level we just fought and unlock the next ones
+    if (variable_global_exists("levels")) {
+        var _level_id = global.current_level;
+
+        // Match against currentVillage in case it was changed directly during testing
+        if (instance_exists(obj_gameInfo)) {
+            for (var i = 0; i < array_length(global.levels); i++) {
+                if (global.levels[i].village_key == obj_gameInfo.currentVillage) {
+                    _level_id = i;
+                    break;
+                }
+            }
+        }
+
+        complete_level(_level_id);
+    }
+
 	// Handle win condition
 	
 	//Progress to narrative room
@@ -696,7 +763,6 @@ function handleSkippedTurn(characterInstance){
 		return true;
 	}
 
-
 	return false;
 }
 
@@ -712,18 +778,23 @@ function playGame(){
 		highlightTeam(obj_battleController.playerTeam.members, false);
 		highlightTeam(obj_battleController.village.team, false);
 		if (!is_undefined(obj_battleController.characterSelected)){
-			obj_battleController.characterSelected.instance.selected = false;
+			if (instance_exists(obj_battleController.characterSelected.instance)){
+				obj_battleController.characterSelected.instance.selected = false;
+			}
 			obj_battleController.characterSelected = undefined;
 		}
 		if (!is_undefined(obj_battleController.abilitySelected)){
-			obj_battleController.abilitySelected.instance.selected = false;
+			if (instance_exists(obj_battleController.abilitySelected.instance)){
+				obj_battleController.abilitySelected.instance.selected = false;
+			}
 			obj_battleController.abilitySelected = undefined;
 		}
 		if (!is_undefined(obj_battleController.enemySelected)){
-			obj_battleController.enemySelected.instance.selected = false;
+			if (instance_exists(obj_battleController.enemySelected.instance)){
+				obj_battleController.enemySelected.instance.selected = false;
+			}
 			obj_battleController.enemySelected = undefined;
 		}
-		
 
 		if (obj_battleController.hasWon){
 			// Win condition
@@ -753,7 +824,11 @@ function playGame(){
 		else if (!is_undefined(obj_battleController.enemySelected)){
 			//highlightTeam(obj_battleController.village.team, false);
 			highlightTeam(obj_battleController.playerTeam.members, false);
-			obj_battleController.enemySelected.instance.selected = true;
+			if (instance_exists(obj_battleController.enemySelected.instance)){
+				obj_battleController.enemySelected.instance.selected = true;
+			} else {
+				obj_battleController.enemySelected = undefined;
+			}
 		}
 	}
 	else{
