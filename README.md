@@ -13,13 +13,5 @@ Put instructions here
 
 # Theme
 
-## Documentation
-
-Run `python tools/generate_docs.py` to generate the reference pages from
-`/// @doc-...` markers in `objects/obj_gameInfo/Create_0.gml`. The generator
-documents values as written or resolved without validating game balance. It
-warns about missing sprite images, missing parent sections, and circular
-references while generating the available documentation.
-
 #Licensing Information
 (put all credited sounds here)
