@@ -8,8 +8,11 @@ kindling = 60;
 
 // Placeholder Sprites
 placeholderSprites = {
-    placeHolderAbility: spr_placeholderAbility,
-    placeHolderAbilitySpecific: spr_placeholderAbilitySpecific,
+    placeholderAbilityNonSpecific: spr_placeholderAbilitySpecific,
+    placeholderAbilityCondemned: spr_placeholderAbility1,
+    placeholderAbilityWoodsman: spr_placeholderAbility2,
+    placeholderAbilityApprentice: spr_placeholderAbility3,
+    placeholderAbilityLamplighter: spr_placeholderAbility4,
     winner: spr_placeholderWinner,
     loser: spr_placeholderLoser
 }
@@ -21,30 +24,31 @@ dynamicUISprites = {
 };
 
 abilitySprites = {
-    nonSpecific: placeholderSprites.placeHolderAbility,
-    apprenticeSlash: placeholderSprites.placeHolderAbilitySpecific,
-    flurry: placeholderSprites.placeHolderAbilitySpecific,
-    cleave: placeholderSprites.placeHolderAbilitySpecific,
-    stab: placeholderSprites.placeHolderAbilitySpecific,
-    recklessStrike: placeholderSprites.placeHolderAbilitySpecific,
-    woodsmanDropkick: placeholderSprites.placeHolderAbilitySpecific,
-    charge: placeholderSprites.placeHolderAbilitySpecific,
-    counter: placeholderSprites.placeHolderAbilitySpecific,
-    taunt: placeholderSprites.placeHolderAbilitySpecific,
-    battleCry: placeholderSprites.placeHolderAbilitySpecific,
-    magicBolt: placeholderSprites.placeHolderAbilitySpecific,
-    fireBall: placeholderSprites.placeHolderAbilitySpecific,
-    lightningBolt: placeholderSprites.placeHolderAbilitySpecific,
-    spellCharge: placeholderSprites.placeHolderAbilitySpecific,
-    quake: placeholderSprites.placeHolderAbilitySpecific,
-    punch: placeholderSprites.placeHolderAbilitySpecific,
-    heal: placeholderSprites.placeHolderAbilitySpecific,
-    curse: placeholderSprites.placeHolderAbilitySpecific,
-    enhance: placeholderSprites.placeHolderAbilitySpecific,
-    vigorate: placeholderSprites.placeHolderAbilitySpecific
+    nonSpecific: placeholderSprites.placeholderAbilityNonSpecific,
+    magicBolt: placeholderSprites.placeholderAbilityCondemned,
+    fireBall: placeholderSprites.placeholderAbilityCondemned,
+    lightningBolt: placeholderSprites.placeholderAbilityCondemned,
+    spellCharge: placeholderSprites.placeholderAbilityCondemned,
+    quake: placeholderSprites.placeholderAbilityCondemned,
+    woodsmanDropkick: placeholderSprites.placeholderAbilityWoodsman,
+    charge: placeholderSprites.placeholderAbilityWoodsman,
+    counter: placeholderSprites.placeholderAbilityWoodsman,
+    taunt: placeholderSprites.placeholderAbilityWoodsman,
+    battleCry: placeholderSprites.placeholderAbilityWoodsman,
+    apprenticeSlash: placeholderSprites.placeholderAbilityApprentice,
+    flurry: placeholderSprites.placeholderAbilityApprentice,
+    cleave: placeholderSprites.placeholderAbilityApprentice,
+    stab: placeholderSprites.placeholderAbilityApprentice,
+    recklessStrike: placeholderSprites.placeholderAbilityApprentice,
+    punch: placeholderSprites.placeholderAbilityLamplighter,
+    heal: placeholderSprites.placeholderAbilityLamplighter,
+    curse: placeholderSprites.placeholderAbilityLamplighter,
+    enhance: placeholderSprites.placeholderAbilityLamplighter,
+    vigorate: placeholderSprites.placeholderAbilityLamplighter
 };
 
 abilitySplashPlaceholder = spr_apprenticeSlash;
+enemyAbilitySplashPlaceholder = spr_lostHollowMelee;
 
 abilitySplashSprites = {
 	nonSpecific: abilitySplashPlaceholder,
@@ -68,15 +72,15 @@ abilitySplashSprites = {
     curse: abilitySplashPlaceholder,
     enhance: abilitySplashPlaceholder,
     vigorate: abilitySplashPlaceholder,
-    bite: abilitySplashPlaceholder,
-    enemySlash: abilitySplashPlaceholder,
-    yeet: abilitySplashPlaceholder,
-    enemyPunch: abilitySplashPlaceholder,
-    slam: abilitySplashPlaceholder,
-    guard: abilitySplashPlaceholder,
-    enemyFireball: abilitySplashPlaceholder,
-    enemyFireballAoe: abilitySplashPlaceholder,
-    hex: abilitySplashPlaceholder
+    bite: enemyAbilitySplashPlaceholder,
+    enemySlash: enemyAbilitySplashPlaceholder,
+    yeet: enemyAbilitySplashPlaceholder,
+    enemyPunch: enemyAbilitySplashPlaceholder,
+    slam: enemyAbilitySplashPlaceholder,
+    guard: enemyAbilitySplashPlaceholder,
+    enemyFireball: enemyAbilitySplashPlaceholder,
+    enemyFireballAoe: enemyAbilitySplashPlaceholder,
+    hex: enemyAbilitySplashPlaceholder
 }
 
 // Attack values for abilities with spray so that spray value can be calculated arithmetically

@@ -32,14 +32,14 @@
   "physicsStartAwake":true,
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"slotNumber","filters":[],"listItems":[],"multiselect":false,"name":"slotNumber","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"1","varType":1,},
-    {"$GMObjectProperty":"v2","%Name":"sprite","filters":[],"listItems":[],"multiselect":false,"name":"sprite","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"spr_placeholderAbility","path":"sprites/spr_placeholderAbility/spr_placeholderAbility.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"spr_placeholderAbility","varType":5,},
+    {"$GMObjectProperty":"v2","%Name":"sprite","filters":[],"listItems":[],"multiselect":false,"name":"sprite","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"spr_placeholderAbility3","path":"sprites/spr_placeholderAbility3/spr_placeholderAbility3.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"spr_placeholderAbility3","varType":5,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderAbility",
-    "path":"sprites/spr_placeholderAbility/spr_placeholderAbility.yy",
+    "name":"spr_placeholderAbility1",
+    "path":"sprites/spr_placeholderAbility1/spr_placeholderAbility1.yy",
   },
   "spriteMaskId":null,
   "visible":true,
