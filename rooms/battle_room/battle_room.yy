@@ -34,6 +34,7 @@
     {"name":"inst_3A9E5BD","path":"rooms/battle_room/battle_room.yy",},
     {"name":"inst_60E1E761","path":"rooms/battle_room/battle_room.yy",},
     {"name":"inst_EE078D1","path":"rooms/battle_room/battle_room.yy",},
+    {"name":"inst_500F15F2","path":"rooms/battle_room/battle_room.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -43,6 +44,7 @@
         {"$GMRInstance":"v4","%Name":"inst_5A4DCCD7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5A4DCCD7","objectId":{"name":"obj_resultImage","path":"objects/obj_resultImage/obj_resultImage.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.6303551,"scaleY":1.6303551,"x":943.1355,"y":298.3974,},
         {"$GMRInstance":"v4","%Name":"inst_7EFCDC87","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":true,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7EFCDC87","objectId":{"name":"obj_return","path":"objects/obj_return/obj_return.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.94066584,"scaleY":0.9406659,"x":946.6598,"y":593.42035,},
         {"$GMRInstance":"v4","%Name":"inst_651ACA3C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_651ACA3C","objectId":{"name":"obj_tryAgain","path":"objects/obj_tryAgain/obj_tryAgain.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.95873505,"scaleY":0.95873505,"x":959.99994,"y":730.7755,},
+        {"$GMRInstance":"v4","%Name":"inst_500F15F2","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_500F15F2","objectId":{"name":"obj_cheatcodes","path":"objects/obj_cheatcodes/obj_cheatcodes.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":442.0,"y":287.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"UITiles","assets":[
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_77222E50","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_77222E50","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":0.8904573,"scaleY":0.7881058,"spriteId":{"name":"spr_UIBase","path":"sprites/spr_UIBase/spr_UIBase.yy",},"x":961.69385,"y":244.46396,},
