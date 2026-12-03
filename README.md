@@ -24,4 +24,59 @@ L - Loses room
 # Theme
 Turn based dark fantasy
 # Licensing Information
-(put all credited sounds here)
+["Fire Crackling Sound" by SoundReality](https://pixabay.com/sound-effects/nature-fire-crackling-sound-499636/) via Pixabay (Pixabay Content License)
+
+["Dramatic Orchestral Combat Music Loop" by Cyberwave-Orchestra](https://pixabay.com/music/adventure-dramatic-orchestral-combat-music-loop-382814/) via Pixabay (Pixabay Content License)
+
+["Sword Slash and Swing" by DavidDumaisAudio](https://pixabay.com/sound-effects/film-special-effects-sword-slash-and-swing-185432/) via Pixabay (Pixabay Content License)
+
+["Sword sound 2" by Merrick079 (Freesound)](https://pixabay.com/sound-effects/film-special-effects-sword-sound-2-36274/) via Pixabay (Pixabay Content License)
+
+["Sword Swipes" by deleted_user_6479820 (Freesound)](https://pixabay.com/sound-effects/film-special-effects-sword-swipes-7174/) via Pixabay (Pixabay Content License)
+
+["Sword Stab Flesh (Demo)" by Olivia_Parker](https://pixabay.com/sound-effects/film-special-effects-sword-stab-flesh-demo-310504/) via Pixabay (Pixabay Content License)
+
+["Sword Slash and Swing" by DavidDumaisAudio](https://pixabay.com/sound-effects/film-special-effects-sword-slash-and-swing-185432/) via Pixabay (Pixabay Content License)
+
+["Kick Bright Medium" by Khoamthanh](https://pixabay.com/sound-effects/musical-kick-bright-medium-504170/) via Pixabay (Pixabay Content License)
+
+["Combat Voice Charge 2" by AppleHillStudios](https://pixabay.com/sound-effects/people-combat-voice-charge-2-543675/) via Pixabay (Pixabay Content License)
+
+["Mischievous Laugh" by DRAGON-STUDIO](https://pixabay.com/sound-effects/horror-mischievous-laugh-398655/) via Pixabay (Pixabay Content License)
+
+["Angry Male Voice – You Stupid Cat!" by Universfield](https://pixabay.com/sound-effects/people-angry-male-voice-you-stupid-cat-352692/) via Pixabay (Pixabay Content License)
+
+["Combat Voice Hold The Line" by AppleHillStudios](https://pixabay.com/sound-effects/people-combat-voice-hold-the-line-543680/) via Pixabay (Pixabay Content License)
+
+["Lightning Strike" by DRAGON-STUDIO](https://pixabay.com/sound-effects/nature-lightning-strike-386161/) via Pixabay (Pixabay Content License)
+
+ ["Fireball Impact" by KoiRoylers](https://pixabay.com/sound-effects/film-special-effects-fireball-impact-351961/) via Pixabay (Pixabay Content License)
+ 
+["Electric Spell Impact" by DRAGON-STUDIO](https://pixabay.com/sound-effects/film-special-effects-electric-spell-impact-393918/) via Pixabay (Pixabay Content License)
+
+["Magic Chargeup" by cribbler (Freesound)](https://pixabay.com/sound-effects/film-special-effects-magic-chargeup-102051/) via Pixabay (Pixabay Content License)
+
+["Earth Spell Impact" by DRAGON-STUDIO](https://pixabay.com/sound-effects/horror-earth-spell-impact-478381/) via Pixabay (Pixabay Content License)
+
+["Hard Punch SFX" by DRAGON-STUDIO](https://pixabay.com/sound-effects/film-special-effects-hard-punch-sfx-515251/) via Pixabay (Pixabay Content License)
+
+["Holy Healing Spell 2 - Mystic Forest Magic" by TommasoMotteran](https://pixabay.com/sound-effects/film-special-effects-holy-healing-spell-2-mystic-forest-magic-595325/) via Pixabay (Pixabay Content License)
+
+["Dark magic (1)" by Yodguard](https://pixabay.com/sound-effects/film-special-effects-dark-magic-1-378650/) via Pixabay (Pixabay Content License)
+
+["Magic Spell" by Soumages](https://pixabay.com/sound-effects/film-special-effects-magic-spell-333896/) via Pixabay (Pixabay Content License)
+
+["Holy Spell Cast" by DRAGON-STUDIO](https://pixabay.com/sound-effects/musical-holy-spell-cast-450460/) via Pixabay (Pixabay Content License)
+
+["monster bite" by soundmast123 (Freesound)](https://pixabay.com/sound-effects/horror-monster-bite-44538/) via Pixabay (Pixabay Content License)
+
+["Heavy Boulder Thud" by DRAGON-STUDIO](https://pixabay.com/sound-effects/film-special-effects-heavy-boulder-thud-515257/) via Pixabay (Pixabay Content License)
+
+["Hard Punch SFX" by DRAGON-STUDIO](https://pixabay.com/sound-effects/film-special-effects-hard-punch-sfx-515251/) via Pixabay (Pixabay Content License)
+
+["Dirt Pound" by Bitbeast (Freesound)](https://pixabay.com/sound-effects/film-special-effects-dirt-pound-107984/) via Pixabay (Pixabay Content License)
+
+
+
+
+
