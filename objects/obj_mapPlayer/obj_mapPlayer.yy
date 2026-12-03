@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderSpecificHeadshot",
-    "path":"sprites/spr_placeholderSpecificHeadshot/spr_placeholderSpecificHeadshot.yy",
+    "name":"spr_playerIcon",
+    "path":"sprites/spr_playerIcon/spr_playerIcon.yy",
   },
   "spriteMaskId":null,
   "visible":true,

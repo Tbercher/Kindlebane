@@ -10,15 +10,15 @@ function init_level_data() {
 	global.levels = [
 		{
 			id: 0,
-			name: "Loamvale",
-			village_key: "loamvale",
+			name: "Stonehearth",
+			village_key: "stonehearth",
 			state: LevelState.AVAILABLE,
 			is_boss: false
 		},
 		{
 			id: 1,
-			name: "Stonehearth",
-			village_key: "stonehearth",
+			name: "Loamvale",
+			village_key: "loamvale",
 			state: LevelState.LOCKED,
 			is_boss: false
 		},
@@ -45,7 +45,7 @@ function init_level_data() {
 		}
 	];
 
-	global.current_level = 0; // Matches obj_gameInfo.currentVillage = "loamvale"
+	global.current_level = 0; // Stonehearth
 }
 
 /// @desc Returns true only if the player is allowed to move to _target_id.

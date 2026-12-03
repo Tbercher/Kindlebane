@@ -705,9 +705,10 @@ characters = {
 
 /// @doc-villages
 villages = {
-    /// @doc-villages-village Loamvale
-    loamvale: {
-        name: "Loamvale",
+	/// @doc-villages-village Stonehearth
+    stonehearth: {
+        name: "Stonehearth",
+		icon: spr_stonehearthIcon,
         conquered: false,
         team: [
             characters.enemy1,
@@ -716,9 +717,10 @@ villages = {
             characters.enemy4
         ],
     },
-    /// @doc-villages-village Stonehearth
-    stonehearth: {
-        name: "Stonehearth",
+    /// @doc-villages-village Loamvale
+    loamvale: {
+        name: "Loamvale",
+		icon: spr_loamvaleIcon,
         conquered: false,
         team: [
             characters.enemy1,
@@ -730,6 +732,7 @@ villages = {
     /// @doc-villages-village Lawhold
     lawhold: {
         name: "Lawhold",
+		icon: spr_lawholdIcon,
         conquered: false,
         team: [
             characters.enemy1,
@@ -741,6 +744,7 @@ villages = {
     /// @doc-villages-village Lumenhall
     lumenhall: {
         name: "Lumenhall",
+		icon: spr_lumenhallIcon,
         conquered: false,
         team: [
             characters.enemy1,
@@ -752,6 +756,7 @@ villages = {
 	/// @doc-villages-village Boss
     boss: {
         name: "Boss Lair",
+		icon: spr_mountainIcon,
         conquered: false,
         team: [
             characters.condemned,
@@ -769,7 +774,7 @@ playerTeam = {
 };
 
 // Should start as undefined and be changed when you select a village in the menu
-currentVillage = "loamvale";
+currentVillage = "stonehearth";
 
 if (!variable_global_exists("levels")) {
 	init_level_data();
