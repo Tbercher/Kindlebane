@@ -4,10 +4,10 @@ Credits:
 Trevor Bercher, Josiah Blanding, Alex Hsieh, Sam Lucas
 
 # Instructions
-Put instructions here
+Use the mouse to click on buttons within combat and the options and main menu in order to complete the game. 
 
 # Game Walkthrough
- Look for the highlighted character and select one of the abilities on the bottom row. Then select an enemy and confirm the attack. You will see the healthbar decline. Kill all the enemies or survive until the bonfire is lit indicated by bar at the top of the screen.
+ The player starts by defending the first village Stonehearth, allowing for the player to learn the turn based combat controls and managing their kindling resource against the hollow. As the player clears each village with their team the player gets more kindling and moves along with the narrative as the game progresses. Once all four villages have been won the player can move onto the final boss encounter against the Ashen Keeper. After either defeating the boss or losing all of their party in combat, the player is then taken to the end screen in which they can restart the game or quit.
 
 # Cheat Codes
 E - Lowers defense for all enemies
