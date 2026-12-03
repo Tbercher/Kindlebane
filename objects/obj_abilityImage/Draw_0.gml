@@ -38,6 +38,9 @@ if (hovered && !is_undefined(ability)){
     var padding = 12;
     var box_width = sprite_width;
     var box_height = sprite_height;
+    var box_width = sprite_get_width(sprite_index) * abs(image_xscale);
+    var box_height = sprite_get_height(sprite_index) * abs(image_yscale);
+
     var box_x = x - box_width / 2;
     var box_y = y - box_height / 2;
     var text =  "Attack: " + string(ability.attack) + "\nMagic Attack: " + string(ability.magicAttack);
@@ -56,24 +59,11 @@ if (hovered && !is_undefined(ability)){
 
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-
-	draw_text_ext_transformed(
-	    box_x + padding,
-	    box_y + padding,
-	    text,
-	    -1,
-	    box_width - padding * 2,
-	    0.6,
-	    0.6,
-	    0
-	);
 
     if (isUltimate) {
         var headerScale = 1.35;
         var headerX = box_x + box_width / 2;
-        var headerY = box_y + box_height - padding - string_height(bottomText) * headerScale;
+        var headerY = box_y + box_height - padding - 5 - string_height(bottomText) * headerScale;
         var headerWidth = box_width - padding * 2;
         var headerHeight = string_height(bottomText) * headerScale;
         var costText = "Cost: " + string(ability.cost);
@@ -101,23 +91,35 @@ if (hovered && !is_undefined(ability)){
         draw_text_ext_transformed(headerX + 0.5, headerY, bottomText, -1, headerWidth, headerScale, headerScale, 0);
 
         draw_set_color(make_color_rgb(197, 145, 71));
+
+        draw_set_halign(fa_left);
+        draw_set_valign(fa_top);
 		draw_text_ext_transformed(
-		    box_x + padding,
-		    box_y + padding,
+		    box_x + 25, 
+		    box_y + 20,
 		    text,
 		    -1,
 		    box_width - padding * 2,
-		    0.8,
-		    0.8,
+		    1,
+		    1,
 		    0
 		);
+    }
 
-        draw_line(
-            box_x + padding + 4,
-            headerY + headerHeight + 2,
-            box_x + box_width - padding - 4,
-            headerY + headerHeight + 2
-        );
+    else{
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+
+	draw_text_ext_transformed(
+	    box_x + padding + 5,
+	    box_y + padding + 5,
+	    text,
+	    -1,
+	    box_width - padding * 2,
+	    1,
+	    1,
+	    0
+	);
     }
 
     draw_set_color(c_white);
