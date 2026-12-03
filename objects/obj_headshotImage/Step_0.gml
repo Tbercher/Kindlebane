@@ -1,7 +1,7 @@
 //resize portrait to scale.
 
-var target_w = 370;
-var target_h = 270;
+var target_w = 370 * 1.43;
+var target_h = 270 * 1.43;
 
 if (sprite_index != -1)
 {

@@ -30,11 +30,12 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Kindlebane",
   "resources":[
     {"id":{"name":"Font1","path":"fonts/Font1/Font1.yy",},},
+    {"id":{"name":"Font1Large","path":"fonts/Font1Large/Font1Large.yy",},},
     {"id":{"name":"obj_ability","path":"objects/obj_ability/obj_ability.yy",},},
     {"id":{"name":"obj_abilityImage","path":"objects/obj_abilityImage/obj_abilityImage.yy",},},
     {"id":{"name":"obj_attributeText","path":"objects/obj_attributeText/obj_attributeText.yy",},},

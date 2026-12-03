@@ -7,7 +7,7 @@ draw_sprite_stretched(spr_box1, 0, _dx, _dy, _boxw, _boxh);
 _dx += 16;
 _dy += 16;
 
-draw_set_font(Font1);
+draw_set_font(Font1Large);
 
 var _name = messages[current_message].name;
 draw_text(_dx, _dy, _name);

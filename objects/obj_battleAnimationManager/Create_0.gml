@@ -24,7 +24,7 @@ splashX = 0;
 splashTargetX = 0;
 
 // Anything below this line will not display splash artwork.
-uiCutoffY = 615;
+uiCutoffY = 700;
 
 // places a UI overlay ontop of the image to create a smooth image.
 spr_UIoverlayTop = spr_UIBase

@@ -164,6 +164,7 @@ function drawAbilitySplash() {
         guiHeight
     );
 	
+    /* 
 	// Draw UI overlay AFTER clipping has been disabled.
 	draw_sprite_ext(
 	    spr_UIoverlayTop,
@@ -176,5 +177,6 @@ function drawAbilitySplash() {
 	    c_white,
 	    1
 	);
+    */
 	
 }
