@@ -23,5 +23,5 @@ L - Loses room
 
 # Theme
 Turn based dark fantasy
-#Licensing Information
+# Licensing Information
 (put all credited sounds here)
