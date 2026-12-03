@@ -4,7 +4,7 @@ dialogueStarted = false;
 dialogueSprite = noone;
 
 dialogueSpriteX = -500;
-dialogueSpriteY = 240;
+dialogueSpriteY = 340;
 
 dialogueSpriteTargetX = 250;
 

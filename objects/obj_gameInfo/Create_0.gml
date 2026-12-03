@@ -865,16 +865,6 @@ storyScenes = {
         ]
     ],
 
-    woodsman : [
-
-        [
-            {
-                name: "Woodsman",
-                msg: "Woodsman Scene 1"
-            }
-        ]
-    ],
-
     condemned : [
 
         [
@@ -884,6 +874,226 @@ storyScenes = {
             }
         ]
     ],
+	
+	woodsman : [
+		// Village 1
+		[
+		    {
+		        name: "",
+		        msg: "The last of the Hollows collapses into ash and splintered bark."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The bonfire roars behind you, its flames fed by fresh kindling. Light spills across the ruined village, yet no warmth follows."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Around your neck hangs a tarnished amulet. Its metal is worn smooth by years of restless hands."
+		    },
+
+		    {
+		        name: "",
+		        msg: "A promise was once bound to it."
+		    },
+
+		    {
+		        name: "",
+		        msg: "You search the gathered survivors. Faces drift through the firelight. None belong to Song."
+		    },
+
+		    {
+		        name: "Woodsman",
+		        msg: "Song..."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The name feels distant. Like a voice heard through heavy rain."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Yet the feeling remains. A duty. A purpose."
+		    },
+
+		    {
+		        name: "",
+		        msg: "You know only that she must be found."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Beyond the village the woods wait in silence. Black branches claw at the night sky."
+		    },
+
+		    {
+		        name: "",
+		        msg: "You tighten your grip upon the axe and step into the darkness."
+		    }
+		],
+
+
+	    // Village 2
+	    [
+	        {
+	            name: "",
+	            msg: "The village burns with a newfound warmth. Yet the folk gathered beneath its light bear little comfort in their faces."
+	        },
+
+	        {
+	            name: "",
+	            msg: "An old man stands upon the stoop of a ruined dwelling, leaning upon a crooked walking stick. His eyes follow you as you pass."
+	        },
+
+	        {
+	            name: "Old Man",
+	            msg: "Ah... I know you. The Woodsman, aren't you? Strange blessing, that trade of yours. The trees have taken to walking, and their roots hunger for flesh."
+	        },
+
+	        {
+	            name: "Old Man",
+	            msg: "Your sister passed through here, some hours hence. Song, was it? A determined lass. Had somewhere to be, though... damned if I can remember where."
+	        },
+
+	        {
+	            name: "Woodsman",
+	            msg: "We were separated. Which way did she go?"
+	        },
+
+	        {
+	            name: "",
+	            msg: "The old man gestures toward the treeline. His hand trembles."
+	        },
+
+	        {
+	            name: "Old Man",
+	            msg: "East, I reckon. Though the road's no road now. Mind yourself, Woodsman."
+	        },
+
+	        {
+	            name: "",
+	            msg: "You follow the trail into the dark. The old man's words linger. Somewhere beyond the trees, Song walks alone."
+	        }
+	    ],
+
+	    // Village 3
+	    [
+	        {
+	            name: "",
+	            msg: "The bonfire crackles against the cold. Its light crawls across faces hollowed by fear and sleeplessness."
+	        },
+
+	        {
+	            name: "",
+	            msg: "You inquire after your sister. A young woman, scarcely older than Song, turns to you."
+	        },
+
+	        {
+	            name: "Young Woman",
+	            msg: "A traveler? Aye, one came through. We begged her to stay. Foolish thing, venturing beyond the light."
+	        },
+
+	        {
+	            name: "Young Woman",
+	            msg: "Short dark hair, like yours. And those eyes... I remember those eyes."
+	        },
+
+	        {
+	            name: "",
+	            msg: "She furrows her brow."
+	        },
+
+	        {
+	            name: "Young Woman",
+	            msg: "She gave her name. I'm certain of it. But... no. It's gone from me."
+	        },
+
+	        {
+	            name: "",
+	            msg: "Your fingers close around the tarnished amulet."
+	        },
+
+	        {
+	            name: "",
+	            msg: "Beneath an ancient oak, a promise was made. The words have grown faint, yet their weight remains."
+	        },
+
+	        {
+	            name: "",
+	            msg: "You turn toward the forest. The trees sway in the darkness, their branches scraping together like teeth."
+	        }
+	    ],
+
+	    // Village 4
+	    [
+	        {
+	            name: "",
+	            msg: "Your axe cleaves through the Hollow's brittle frame. Charred wood scatters across the earth."
+	        },
+
+	        {
+	            name: "",
+	            msg: "As you wrench the blade free, something stirs amongst the remains."
+	        },
+
+	        {
+	            name: "",
+	            msg: "A pallid hand twitches. Blackened bark grows across its flesh. Beneath the tangled roots of its neck, bronze glimmers in the firelight."
+	        },
+
+	        {
+	            name: "",
+	            msg: "An amulet."
+	        },
+
+	        {
+	            name: "",
+	            msg: "You kneel and pull it free."
+	        },
+
+	        {
+	            name: "",
+	            msg: "The Hollow's head turns. Its dead lips stir."
+	        },
+
+	        {
+	            name: "Song",
+	            msg: "...Do you remember me?"
+	        },
+
+	        {
+	            name: "",
+	            msg: "You stare into its face."
+	        },
+
+	        {
+	            name: "",
+	            msg: "Something familiar. A name upon the tip of your tongue. A voice buried beneath the years."
+	        },
+
+	        {
+	            name: "",
+	            msg: "Silence..."
+	        },
+
+	        {
+	            name: "",
+	            msg: "The Woodsman rises. The amulet hangs from his hand."
+	        },
+
+	        {
+	            name: "",
+	            msg: "Beyond the bonfire, the woods stretch into darkness."
+	        },
+
+	        {
+	            name: "",
+	            msg: "He must continue his search. For... someone. Someone important."
+	        }
+	    ]
+	],
 
     lamplighter : [
 
@@ -898,7 +1108,7 @@ storyScenes = {
 
 
 // Narrative progression.
-storyRoute = "apprentice";
+storyRoute = "woodsman";
 storySceneIndex = 0;
 
 show_debug_message("GAMEINFO CREATE END");

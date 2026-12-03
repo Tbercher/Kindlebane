@@ -2,17 +2,42 @@ if (current_message < 0) exit;
 
 var _str = messages[current_message].msg;
 
-if (current_char < string_length(_str)) {
-	current_char += char_speed * (1 + keyboard_check(input_key));
-	draw_message = string_copy(_str, 0, current_char);//0
-} else if (keyboard_check_pressed(input_key)) {
-	current_message++;
-	if (current_message >= array_length(messages)) {
-	    instance_destroy();
-	    finishCurrentNarrativeScene();
-	    exit;
-		// You have reached the end of the dialogue.
-	} else {
-		current_char = 0;
-	}
+// Line is still typing
+if (current_char < string_length(_str))
+{
+    // Skip to the end of the current line
+    if (keyboard_check_pressed(input_key))
+    {
+        current_char = string_length(_str);
+        draw_message = _str;
+    }
+    else
+    {
+        current_char += char_speed;
+
+        draw_message = string_copy(
+            _str,
+            1,
+            floor(current_char)
+        );
+    }
+}
+// Line is finished
+else if (keyboard_check_pressed(input_key))
+{
+    current_message++;
+
+    if (current_message >= array_length(messages))
+    {
+        instance_destroy();
+
+        finishCurrentNarrativeScene();
+
+        exit;
+    }
+    else
+    {
+        current_char = 0;
+        draw_message = "";
+    }
 }
