@@ -728,6 +728,12 @@ villages = {
     stonehearth: {
         name: "Stonehearth",
 		icon: spr_stonehearthIcon,
+		backgroundSprite: spr_stonehearthBackground,
+        backgroundX: 1020,
+        backgroundY: 70,
+        backgroundScaleX: 0.55,
+        backgroundScaleY: 0.55,
+		
         conquered: false,
         team: [
             characters.enemy1,
@@ -740,6 +746,12 @@ villages = {
     loamvale: {
         name: "Loamvale",
 		icon: spr_loamvaleIcon,
+		backgroundSprite: spr_loamvaleBackground,
+        backgroundX: 1020,
+        backgroundY: 70,
+        backgroundScaleX: 0.55,
+        backgroundScaleY: 0.55,
+		
         conquered: false,
         team: [
             characters.enemy1,
@@ -752,6 +764,12 @@ villages = {
     lawhold: {
         name: "Lawhold",
 		icon: spr_lawholdIcon,
+		backgroundSprite: spr_lawholdBackground,
+        backgroundX: 1020,
+        backgroundY: 70,
+        backgroundScaleX: 0.55,
+        backgroundScaleY: 0.55,
+		
         conquered: false,
         team: [
             characters.enemy1,
@@ -764,6 +782,12 @@ villages = {
     lumenhall: {
         name: "Lumenhall",
 		icon: spr_lumenhallIcon,
+		backgroundSprite: spr_lumenhallBackground,
+        backgroundX: 1020,
+        backgroundY: 70,
+        backgroundScaleX: 0.55,
+        backgroundScaleY: 0.55,
+		
         conquered: false,
         team: [
             characters.enemy1,
@@ -776,6 +800,12 @@ villages = {
     boss: {
         name: "Boss Lair",
 		icon: spr_mountainIcon,
+		backgroundSprite: spr_mountainPeakBackground,
+        backgroundX: 1020,
+        backgroundY: 70,
+        backgroundScaleX: 0.55,
+        backgroundScaleY: 0.55,
+		
         conquered: false,
         team: [
             characters.condemned,

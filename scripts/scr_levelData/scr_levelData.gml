@@ -68,6 +68,18 @@ function move_to_level(_target_id) {
 	return true;
 }
 
+/// @desc Returns the current village's data.
+function getCurrentVillageData()
+{
+    if (!instance_exists(obj_gameInfo))
+    {
+        return undefined;
+    }
+
+    return obj_gameInfo.villages[$ obj_gameInfo.currentVillage];
+}
+
+
 /// @desc Returns true when all 4 villages (Loamvale, Stonehearth, Lawhold, Lumenhall) are COMPLETED.
 function all_villages_completed() {
 	for (var i = 0; i < array_length(global.levels); i++) {
