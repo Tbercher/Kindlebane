@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderReset",
-    "path":"sprites/spr_placeholderReset/spr_placeholderReset.yy",
+    "name":"spr_reset",
+    "path":"sprites/spr_reset/spr_reset.yy",
   },
   "spriteMaskId":null,
   "visible":true,

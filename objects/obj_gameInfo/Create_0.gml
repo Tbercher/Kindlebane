@@ -547,8 +547,6 @@ abilities = {
 
 characterSprites = {
     woodsman: spr_woodsmanIdle,
-    mage: spr_placeholderCharacter,
-    cleric: spr_placeholderCharacter,
     apprentice: spr_apprenticeIdle,
     condemned: spr_condemnedIdle,
     lamplighter: spr_lamplighterIdle,

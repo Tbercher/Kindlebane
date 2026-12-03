@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderConfirm",
-    "path":"sprites/spr_placeholderConfirm/spr_placeholderConfirm.yy",
+    "name":"spr_confirm",
+    "path":"sprites/spr_confirm/spr_confirm.yy",
   },
   "spriteMaskId":null,
   "visible":true,
