@@ -82,3 +82,23 @@ if (keyboard_check_pressed(ord("H"))){
         }
     }
 }
+
+// Automatic win
+if (keyboard_check_pressed(ord("W"))){
+    for (var i = 0; i < array_length(obj_battleController.village.team); i++){
+        var enemy = obj_battleController.village.team[i];
+        if (enemy != undefined){
+            enemy.instance.newHealth = 0;
+        }
+    }
+}
+
+// Automatic loss
+if (keyboard_check_pressed(ord("L"))){
+    for (var i = 0; i < array_length(obj_battleController.playerTeam.members); i++){
+        var player = obj_battleController.playerTeam.members[i];
+        if (player != undefined){
+            player.instance.newHealth = 0;
+        }
+    }
+}

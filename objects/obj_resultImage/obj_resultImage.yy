@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderWinner",
-    "path":"sprites/spr_placeholderWinner/spr_placeholderWinner.yy",
+    "name":"spr_victory",
+    "path":"sprites/spr_victory/spr_victory.yy",
   },
   "spriteMaskId":null,
   "visible":true,

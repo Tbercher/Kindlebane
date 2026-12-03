@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_placeholderTryAgain",
-    "path":"sprites/spr_placeholderTryAgain/spr_placeholderTryAgain.yy",
+    "name":"spr_tryAgain",
+    "path":"sprites/spr_tryAgain/spr_tryAgain.yy",
   },
   "spriteMaskId":null,
   "visible":true,

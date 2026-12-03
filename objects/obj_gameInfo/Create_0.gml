@@ -13,14 +13,14 @@ placeholderSprites = {
     placeholderAbilityWoodsman: spr_placeholderAbility2,
     placeholderAbilityApprentice: spr_placeholderAbility3,
     placeholderAbilityLamplighter: spr_placeholderAbility4,
-    winner: spr_placeholderWinner,
-    loser: spr_placeholderLoser
+    winner: spr_victory,
+    loser: spr_failure
 }
 
 // General Game Information
 dynamicUISprites = {
-    winner: spr_placeholderWinner,
-    loser: spr_placeholderLoser
+    winner: spr_victory,
+    loser: spr_failure
 };
 
 abilitySprites = {
@@ -567,8 +567,6 @@ dialogueSprites = {
 headshotSprites = {
     nonSpecific: spr_placeholderHeadshot,
     woodsman: spr_woodsmanPortrait,
-    mage: spr_placeholderSpecificHeadshot,
-    cleric: spr_placeholderSpecificHeadshot,
     apprentice: spr_apprenticePortrait,
     condemned: spr_condemnedPortrait,
     lamplighter: spr_lamplighterPortrait,

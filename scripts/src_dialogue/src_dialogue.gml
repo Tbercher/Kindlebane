@@ -49,6 +49,12 @@ function getCurrentNarrativeScene()
     return routeScenes[obj_gameInfo.storySceneIndex];
 }
 
+/// Returns whether the active route has another narrative scene.
+function hasNarrativeSceneRemaining()
+{
+    return !is_undefined(getCurrentNarrativeScene());
+}
+
 /// Creates dialogue messages from the current story scene.
 function startCurrentNarrativeScene()
 {
