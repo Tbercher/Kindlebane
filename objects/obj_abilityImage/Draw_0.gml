@@ -43,7 +43,7 @@ if (hovered && !is_undefined(ability)){
 
     var box_x = x - box_width / 2;
     var box_y = y - box_height / 2;
-    var text =  "Attack: " + string(ability.attack) + "\nMagic Attack: " + string(ability.magicAttack);
+    var text =  "Name: " + string(ability.name) + "\nAttack: " + string(ability.attack) + "\nMagic Attack: " + string(ability.magicAttack);
     var isUltimate = variable_struct_exists(ability, "isUltimate") && ability.isUltimate;
     var bottomText = "ULTIMATE";
 

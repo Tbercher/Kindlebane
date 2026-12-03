@@ -6,6 +6,14 @@ if (instance_number(obj_gameInfo) > 1) {
 show_debug_message("GAMEINFO CREATE START");
 kindling = 60;
 
+// Placeholder Sprites
+placeholderSprites = {
+    placeHolderAbility: spr_placeholderAbility,
+    placeHolderAbilitySpecific: spr_placeholderAbilitySpecific,
+    winner: spr_placeholderWinner,
+    loser: spr_placeholderLoser
+}
+
 // General Game Information
 dynamicUISprites = {
     winner: spr_placeholderWinner,
@@ -13,51 +21,62 @@ dynamicUISprites = {
 };
 
 abilitySprites = {
-    nonSpecific: spr_placeholderAbility,
-    apprenticeSlash: spr_placeholderAbilitySpecific,
-    flurry: spr_placeholderAbilitySpecific,
-    cleave: spr_placeholderAbilitySpecific,
-    stab: spr_placeholderAbilitySpecific,
-    recklessStrike: spr_placeholderAbilitySpecific,
-    woodsmanDropkick: spr_placeholderAbilitySpecific,
-    charge: spr_placeholderAbilitySpecific,
-    counter: spr_placeholderAbilitySpecific,
-    taunt: spr_placeholderAbilitySpecific,
-    battleCry: spr_placeholderAbilitySpecific,
-    magicBolt: spr_placeholderAbilitySpecific,
-    fireBall: spr_placeholderAbilitySpecific,
-    lightningBolt: spr_placeholderAbilitySpecific,
-    spellCharge: spr_placeholderAbilitySpecific,
-    quake: spr_placeholderAbilitySpecific,
-    punch: spr_placeholderAbilitySpecific,
-    heal: spr_placeholderAbilitySpecific,
-    curse: spr_placeholderAbilitySpecific,
-    enhance: spr_placeholderAbilitySpecific,
-    vigorate: spr_placeholderAbilitySpecific
+    nonSpecific: placeholderSprites.placeHolderAbility,
+    apprenticeSlash: placeholderSprites.placeHolderAbilitySpecific,
+    flurry: placeholderSprites.placeHolderAbilitySpecific,
+    cleave: placeholderSprites.placeHolderAbilitySpecific,
+    stab: placeholderSprites.placeHolderAbilitySpecific,
+    recklessStrike: placeholderSprites.placeHolderAbilitySpecific,
+    woodsmanDropkick: placeholderSprites.placeHolderAbilitySpecific,
+    charge: placeholderSprites.placeHolderAbilitySpecific,
+    counter: placeholderSprites.placeHolderAbilitySpecific,
+    taunt: placeholderSprites.placeHolderAbilitySpecific,
+    battleCry: placeholderSprites.placeHolderAbilitySpecific,
+    magicBolt: placeholderSprites.placeHolderAbilitySpecific,
+    fireBall: placeholderSprites.placeHolderAbilitySpecific,
+    lightningBolt: placeholderSprites.placeHolderAbilitySpecific,
+    spellCharge: placeholderSprites.placeHolderAbilitySpecific,
+    quake: placeholderSprites.placeHolderAbilitySpecific,
+    punch: placeholderSprites.placeHolderAbilitySpecific,
+    heal: placeholderSprites.placeHolderAbilitySpecific,
+    curse: placeholderSprites.placeHolderAbilitySpecific,
+    enhance: placeholderSprites.placeHolderAbilitySpecific,
+    vigorate: placeholderSprites.placeHolderAbilitySpecific
 };
 
+abilitySplashPlaceholder = spr_apprenticeSlash;
+
 abilitySplashSprites = {
-	nonSpecific: spr_placeholderAbility,
+	nonSpecific: abilitySplashPlaceholder,
     apprenticeSlash: spr_apprenticeSlash,
-    flurry: spr_placeholderAbilitySpecific,
-    cleave: spr_placeholderAbilitySpecific,
-    stab: spr_placeholderAbilitySpecific,
-    recklessStrike: spr_placeholderAbilitySpecific,
-    woodsmanDropkick: spr_placeholderAbilitySpecific,
+    flurry: abilitySplashPlaceholder,
+    cleave: abilitySplashPlaceholder,
+    stab: abilitySplashPlaceholder,
+    recklessStrike: abilitySplashPlaceholder,
+    woodsmanDropkick: abilitySplashPlaceholder,
     charge: spr_woodsmanCharge,
-    counter: spr_placeholderAbilitySpecific,
-    taunt: spr_placeholderAbilitySpecific,
-    battleCry: spr_placeholderAbilitySpecific,
-    magicBolt: spr_placeholderAbilitySpecific,
-    fireBall: spr_placeholderAbilitySpecific,
-    lightningBolt: spr_placeholderAbilitySpecific,
-    spellCharge: spr_placeholderAbilitySpecific,
-    quake: spr_placeholderAbilitySpecific,
-    punch: spr_placeholderAbilitySpecific,
-    heal: spr_placeholderAbilitySpecific,
-    curse: spr_placeholderAbilitySpecific,
-    enhance: spr_placeholderAbilitySpecific,
-    vigorate: spr_placeholderAbilitySpecific
+    counter: abilitySplashPlaceholder,
+    taunt: abilitySplashPlaceholder,
+    battleCry: abilitySplashPlaceholder,
+    magicBolt: abilitySplashPlaceholder,
+    fireBall: abilitySplashPlaceholder,
+    lightningBolt: abilitySplashPlaceholder,
+    spellCharge: abilitySplashPlaceholder,
+    quake: abilitySplashPlaceholder,
+    punch: abilitySplashPlaceholder,
+    heal: abilitySplashPlaceholder,
+    curse: abilitySplashPlaceholder,
+    enhance: abilitySplashPlaceholder,
+    vigorate: abilitySplashPlaceholder,
+    bite: abilitySplashPlaceholder,
+    enemySlash: abilitySplashPlaceholder,
+    yeet: abilitySplashPlaceholder,
+    enemyPunch: abilitySplashPlaceholder,
+    slam: abilitySplashPlaceholder,
+    guard: abilitySplashPlaceholder,
+    enemyFireball: abilitySplashPlaceholder,
+    enemyFireballAoe: abilitySplashPlaceholder,
+    hex: abilitySplashPlaceholder
 }
 
 // Attack values for abilities with spray so that spray value can be calculated arithmetically
@@ -94,7 +113,7 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.flurry,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.flurry,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -108,7 +127,7 @@ abilities = {
         magicAttack: 0,
         spray: floor(_cleaveAttack * 0.75),
         sprite: abilitySprites.cleave,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.cleave,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -124,7 +143,7 @@ abilities = {
         sprite: abilitySprites.stab,
         lingeringEffectDamage: 20,
         effectType: "bleed",
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.stab,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -140,7 +159,7 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.recklessStrike,
         lowersDefense: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.recklessStrike,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -154,7 +173,7 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.woodsmanDropkick,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.woodsmanDropkick,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -184,7 +203,7 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.counter,
         isCounter: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.counter,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -199,7 +218,7 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.taunt,
         taunts: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.taunt,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -215,7 +234,7 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.battleCry,
         tauntsAll: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.battleCry,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -229,7 +248,7 @@ abilities = {
         magicAttack: 50,
         spray: 0,
         sprite: abilitySprites.magicBolt,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.magicBolt,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -245,7 +264,7 @@ abilities = {
         sprite: abilitySprites.fireBall,
         lingeringEffectDamage: 30,
         effectType: "burn",
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.fireBall,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -259,7 +278,7 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         sprite: abilitySprites.lightningBolt,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.lightningBolt,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -274,7 +293,7 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.spellCharge,
         spellCharge: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.spellCharge,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -290,7 +309,7 @@ abilities = {
         magicAttack: _quakeMagicAttack,
         sprite: abilitySprites.quake,
         stuns: true,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.quake,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -304,7 +323,7 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.punch,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.punch,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -320,7 +339,7 @@ abilities = {
         healAmount: 150,
         isHeal: true,
         sprite: abilitySprites.heal,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.heal,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -335,7 +354,7 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.curse,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -350,7 +369,7 @@ abilities = {
         spray: 0,
         isEnhance: true,
         sprite: abilitySprites.enhance,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.enhance,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -367,7 +386,7 @@ abilities = {
         isVigorate: true,
         healAmount: 100,
         sprite: abilitySprites.vigorate,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.vigorate,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -384,7 +403,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.bite,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -401,7 +420,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.enemySlash,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -418,7 +437,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.yeet,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -435,7 +454,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.enemyPunch,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -452,7 +471,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.slam,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -469,7 +488,7 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.guard,
 		//art location and scale settings for each splash image
 		splashX: 960,
 	    splashY: 300,
@@ -485,7 +504,7 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.enemyFireball,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -500,7 +519,7 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.enemyFireballAoe,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18
@@ -515,7 +534,7 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.apprenticeSlash,
+		splashSprite: abilitySplashSprites.hex,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18

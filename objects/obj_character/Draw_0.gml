@@ -53,6 +53,13 @@ if (selected){
 
 }
 
+var character_top_y = y - 175;
+var bar_width = 80;
+var bar_height = 8;
+var bar_gap = 16;
+var bar_x = x - bar_width / 2;
+var bar_y = character_top_y;
+
 //Draw the damage value if an ability and enemy are selected
 if (selected || hasNeighborSelected){
 
@@ -79,7 +86,7 @@ if (selected || hasNeighborSelected){
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
 
-        draw_text(x, y - 120, "Damage: " + string(damage));
+        draw_text(x, bar_y + bar_height + bar_gap, "Damage: " + string(damage));
 
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
@@ -123,12 +130,6 @@ if (cursedRounds > 0){
 }
 
 // Draw Health Bar
-var bar_width = 80;
-var bar_height = 8;
-
-var bar_x = x - bar_width / 2;
-var bar_y = y - 175;
-
 var health_percent = clamp((newHealth / character.myHealth) * 100, 0, 100);
 
 draw_healthbar(
