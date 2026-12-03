@@ -46,6 +46,11 @@ if (room == battle_room){
         obj_battleController.aiTurnDecisionTimer = (obj_battleController.aiTurnDecisionTimer == 1) ? obj_battleController.historicalAITurnDecisionTimer : 1;
     }
 
+    // Toggle fake AI attacks
+    if (keyboard_check_pressed(ord("K"))){
+        obj_battleController.skipAITurns = !obj_battleController.skipAITurns;
+    }
+
     if (keyboard_check_pressed(ord("R"))){
         room_restart();
     }

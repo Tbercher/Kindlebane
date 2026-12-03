@@ -3,6 +3,13 @@ if (newHealth <= 0){
     instance_destroy();
 }
 
+if (statusPopupTimer > 0){
+    statusPopupTimer -= 1;
+}
+else{
+    statusPopupText = "";
+}
+
 if (increasedDefenseRounds > 0){
     character.defense = historicalDefense * increasedDefenseRatio;
     character.magicDefense = historicalMagicDefense * increasedDefenseRatio;

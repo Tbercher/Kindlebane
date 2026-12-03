@@ -19,4 +19,5 @@ historicalAITurnSelectionTimer = room_speed / 6;
 historicalAITurnDecisionTimer = room_speed;
 aiTurnSelectionTimer = historicalAITurnSelectionTimer;
 aiTurnDecisionTimer = historicalAITurnDecisionTimer;
+skipAITurns = false;
 supportedCharacter = undefined;

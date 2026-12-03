@@ -413,6 +413,9 @@ function handleDamage(ability, attacker, defender){
 	// Charge: Charges a single enemy, hits adjacent enemies for 50% damage, and stuns the main target.
 	if (variable_struct_exists(ability, "stuns") && ability.stuns){
 		defender.instance.stunnedRounds = 1;
+		defender.instance.statusPopupText = "STUNNED";
+		defender.instance.statusPopupTimer = room_speed;
+		defender.instance.statusPopupColor = c_aqua;
 	}
 	// Counter: Readies a defensive stance for 1 turn and deals increased physical damage next turn based on attacks received.
 	if (variable_struct_exists(ability, "isCounter") && ability.isCounter){
@@ -474,6 +477,9 @@ function handleDamage(ability, attacker, defender){
 	// Curse: Silences a single target and reduces its defences for 1 turn.
 	if (variable_struct_exists(ability, "isCurse") && ability.isCurse){
 		defender.instance.cursedRounds = 1;
+		defender.instance.statusPopupText = "CURSED";
+		defender.instance.statusPopupTimer = room_speed;
+		defender.instance.statusPopupColor = c_purple;
 	}
 	// Enhance: Buffs a single ally's damage for 2 turns.
 	// Has special circumstances so it's handled in handleSelection and at the top of this function

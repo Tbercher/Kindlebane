@@ -57,6 +57,16 @@ if (!handleSkippedTurn(characterInstance)) {
             + " tauntor: " + string(characterInstance.tauntor)
             + " chosen target: " + string(bestPlayerTarget.instance));
 
+        if (obj_battleController.skipAITurns){
+            bestAbility = {
+                name: "Skipped AI Turn",
+                cost: 0,
+                attack: 0,
+                magicAttack: 0,
+                spray: 0
+            };
+        }
+
         // Execute the best ability against the best target
         handleDamage(bestAbility, character, bestPlayerTarget);
         obj_battleController.enemySelected = bestPlayerTarget;

@@ -145,3 +145,23 @@ draw_healthbar(
     true,
     true
 );
+
+if (statusPopupTimer > 0 && statusPopupText != ""){
+    var popupDuration = max(room_speed, 1);
+    var popupProgress = 1 - (statusPopupTimer / popupDuration);
+    var popupAlpha = 1;
+
+    if (popupProgress > 0.6){
+        popupAlpha = 1 - ((popupProgress - 0.6) / 0.4);
+    }
+
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_set_color(statusPopupColor);
+    draw_set_alpha(popupAlpha);
+    draw_text(x, character_top_y - 30 - (popupProgress * 25), statusPopupText);
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+}
