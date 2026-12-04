@@ -10,6 +10,8 @@ if (displayCondition) {
 			// Runs once on the frame you win
 			level_completed = true;
 			complete_level(global.current_level);
+			obj_gameInfo.kindling = min(100, obj_gameInfo.kindling + 50);
+			obj_gameInfo.kindling_reward_message = true;
 
 			// Keep obj_gameInfo.villages in sync too
 			if (instance_exists(obj_gameInfo)) {

@@ -5,6 +5,7 @@ if (instance_number(obj_gameInfo) > 1) {
 
 show_debug_message("GAMEINFO CREATE START");
 kindling = 100;
+kindling_reward_message = false;
 
 // Placeholder Sprites
 placeholderSprites = {

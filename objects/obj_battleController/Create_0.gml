@@ -21,3 +21,4 @@ aiTurnSelectionTimer = historicalAITurnSelectionTimer;
 aiTurnDecisionTimer = historicalAITurnDecisionTimer;
 skipAITurns = false;
 supportedCharacter = undefined;
+kindling_before_battle = undefined;
