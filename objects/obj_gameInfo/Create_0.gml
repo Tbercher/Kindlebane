@@ -778,7 +778,7 @@ villages = {
 		icon: spr_lumenhallIcon,
 		backgroundSprite: spr_lumenhallBackground,
         backgroundX: 1020,
-        backgroundY: 0,
+        backgroundY: 160,
         backgroundScaleX: 0.55,
         backgroundScaleY: 0.55,
 		
@@ -812,12 +812,19 @@ playerTeam = {
         members: [characters.woodsman, characters.apprentice, characters.condemned, characters.lamplighter]
 };
 
-// Should start as undefined and be changed when you select a village in the menu
-currentVillage = "stonehearth";
-
 if (!variable_global_exists("levels")) {
 	init_level_data();
 }
+
+if (variable_global_exists("current_level")
+&& global.current_level >= 0
+&& global.current_level < array_length(global.levels)) {
+	currentVillage = global.levels[global.current_level].village_key;
+}
+else {
+	currentVillage = "stonehearth";
+}
+
 storyRoutes = {
     apprentice : "apprentice",
     woodsman : "woodsman",

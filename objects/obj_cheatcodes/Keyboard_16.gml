@@ -113,6 +113,21 @@ if (room == battle_room){
 }
 
 // General cheats
+// Unlock all non-boss villages on the map
+if (keyboard_check_pressed(ord("U"))){
+    if (!variable_global_exists("levels")){
+        init_level_data();
+    }
+
+    for (var i = 0; i < array_length(global.levels); i++){
+        if (!global.levels[i].is_boss){
+            global.levels[i].state = LevelState.AVAILABLE;
+        }
+    }
+
+    show_debug_message("Cheat: all non-boss villages unlocked");
+}
+
 // Next room
 if (keyboard_check_pressed(ord("T"))){
     if (room_exists(room_next(room))){
