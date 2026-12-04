@@ -19,7 +19,7 @@ I - Invincibility\
 N - Enemy Invincibility\
 H - Drops player health to half\
 W - Win's room\
-L - Loses room\
+L - Loses room
 
 # Theme
 Turn based dark fantasy
