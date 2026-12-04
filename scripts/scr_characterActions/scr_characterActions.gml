@@ -26,15 +26,24 @@ function spawnCharacters(){
             character = variable_clone(sourceCharacter);
             obj_battleController.village.team[slotNumber - 1] = character; // Update the village team member with the cloned character
         }
-        var targetHeight = 350; //160 was the old resolution
+		var isBoss = variable_struct_exists(character, "isBoss") && character.isBoss;
+
+        var targetHeight = isBoss ? 650 : 350; // Boss height vs normal height (350)
+        var widthStretch = isBoss ? 1.2 : 1.0; // Set to 1.0 if you don't want horizontal stretch
+        var offsetX = isBoss ? 150 : 0;        // Shifts boss right to center over the 4 enemy slots (set to 0 if Slot 1 is already where you want it)
+
         var scale = targetHeight / sprite_get_height(character.sprite);
+        var spawnX = slot.x + offsetX;
+        var spawnY = slot.y - ((sprite_get_height(character.sprite) * scale) / 2);
+
         // Spawn a character at the slot's position
-        var characterInstance = instance_create_layer(slot.x, slot.y - ((sprite_get_height(character.sprite) * scale) / 2), "NonBaseObjects", obj_character, {
+        var characterInstance = instance_create_layer(spawnX, spawnY, "NonBaseObjects", obj_character, {
             character: character,
             slot: slot
         });
-		//Scale characters to the correct size.
-        characterInstance.image_xscale = scale;
+
+        // Scale characters to the correct size
+        characterInstance.image_xscale = scale * widthStretch;
         characterInstance.image_yscale = scale;
         character.instance = characterInstance;
         characterInstance.isEnemy = isEnemy;

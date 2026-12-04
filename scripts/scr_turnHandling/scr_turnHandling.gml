@@ -735,13 +735,16 @@ function handleWin(){
     }
 
 	// Handle win condition
-	
+
+	if (instance_exists(obj_gameInfo) && obj_gameInfo.currentVillage == "boss") {
+		return;
+	}
+
 	//Progress to narrative room
 	if (hasNarrativeSceneRemaining()) {
 	    room_goto(narrative_room);
 	}
 	else {
-
 	    room_goto(map_room);
 	}
 }

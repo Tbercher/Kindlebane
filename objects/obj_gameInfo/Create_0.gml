@@ -388,7 +388,7 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         isVigorate: true,
-        healAmount: 100,
+        healAmount: 220,
         sprite: abilitySprites.vigorate,
 		splashSprite: abilitySplashSprites.vigorate,
 		splashX: 960,
@@ -401,7 +401,7 @@ abilities = {
         name: "bite",
         description: "Chomp.",
         cost: 0,
-        attack: 50,
+        attack: 55,
         magicAttack: 0,
         spray: 0,
 
@@ -418,7 +418,7 @@ abilities = {
         name: "Slash",
         description: "A basic physical attack with a sword.",
         cost: 0,
-        attack: 50,
+        attack: 75,
         magicAttack: 0,
         spray: 0,
 
@@ -435,7 +435,7 @@ abilities = {
         name: "Yeet",
         description: "Throwing a rock.",
         cost: 0,
-        attack: 50,
+        attack: 65,
         magicAttack: 0,
         spray: 0,
 
@@ -469,7 +469,7 @@ abilities = {
         name: "slam",
         description: "A body slam.",
         cost: 0,
-        attack: 50,
+        attack: 90,
         magicAttack: 0,
         spray: 0,
 
@@ -486,9 +486,10 @@ abilities = {
         name: "Guard",
         description: "A basic physical guard.",
         cost: 0,
-        attack: 50,
+        attack: 0,
         magicAttack: 0,
         spray: 0,
+		taunts: true,
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
@@ -501,32 +502,32 @@ abilities = {
 	/// @doc-abilities-ability enemyFireball
     enemyFireball: {
         name: "Fireball",
-        description: "Shoots a single fireball",
+        description: "Shoots a single fireball.",
         cost: 0,
         attack: 0,
-        magicAttack: 100,
+        magicAttack: 75,
         spray: 0,
-        isCurse: true,
-        sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.enemyFireball,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
+        lingeringEffectDamage: 15,
+        effectType: "burn",
+        sprite: abilitySprites.fireBall,
+        splashSprite: abilitySplashSprites.enemyFireball,
+        splashX: 960,
+        splashY: 300,
+        splashScale: 0.18
     },
 	/// @doc-abilities-ability enemyFireballAoe
     enemyFireballAoe: {
         name: "Fireball Aoe",
-        description: "Shoots a single fireball",
+        description: "Shoots a fireball that splashes onto adjacent targets.",
         cost: 0,
         attack: 0,
-        magicAttack: 100,
-        spray: 0,
-        isCurse: true,
-        sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.enemyFireballAoe,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
+        magicAttack: 70,
+        spray: 45,
+        sprite: abilitySprites.fireBall,
+        splashSprite: abilitySplashSprites.enemyFireballAoe,
+        splashX: 960,
+        splashY: 300,
+        splashScale: 0.18
     },
 	/// @doc-abilities-ability Hex
     hex: {
@@ -550,10 +551,11 @@ characterSprites = {
     apprentice: spr_apprenticeIdle,
     condemned: spr_condemnedIdle,
     lamplighter: spr_lamplighterIdle,
-	enemy1: spr_lostHollowIdle,
-	enemy2: spr_lostHollowIdle,
-	enemy3: spr_lostHollowIdle,
-	enemy4: spr_lostHollowIdle
+    enemy1: spr_lostHollowIdle,
+    enemy2: spr_lostHollowIdle,
+    enemy3: spr_lostHollowIdle,
+    enemy4: spr_lostHollowIdle,
+    boss: spr_lostHollowIdle // Swap with boss sprite
 };
 	
 dialogueSprites = {
@@ -570,11 +572,11 @@ headshotSprites = {
     apprentice: spr_apprenticePortrait,
     condemned: spr_condemnedPortrait,
     lamplighter: spr_lamplighterPortrait,
-	enemy1: spr_lostHollowIdle,
-	enemy2: spr_lostHollowIdle,
-	enemy3: spr_lostHollowIdle,
-	enemy4: spr_lostHollowIdle
-	
+    enemy1: spr_lostHollowIdle,
+    enemy2: spr_lostHollowIdle,
+    enemy3: spr_lostHollowIdle,
+    enemy4: spr_lostHollowIdle,
+    boss: spr_lostHollowIdle // Swap with boss portrait
 };
 
 // PLEASE NOTE THAT ATTACK VALUES ARE MULTIPLIERS, NOT FLAT DAMAGE VALUES
@@ -586,10 +588,10 @@ characters = {
         className: "Apprentice",
         description: "A sword-wielding apprentice.",
         attack: 1,
-        defense: 50,
+        defense: 15,
         magicAttack: 1, // Testing magic attack
         // magicAttack: 0, // Actual magic attack
-        magicDefense: 50,
+        magicDefense: 10,
         myHealth: 500,
         isPlaceholder: true,
         weapon: "Sword",
@@ -606,9 +608,9 @@ characters = {
         className: "Woodsman",
         description: "A shield-bearing woodsman.",
         attack: 1,
-        defense: 50,
+        defense: 25,
         magicAttack: 0,
-        magicDefense: 25,
+        magicDefense: 15,
         myHealth: 500,
         isPlaceholder: true,
         weapon: "Big Ass Shield",
@@ -626,8 +628,8 @@ characters = {
         className: "Condemned",
         description: "A Condemned survivor from Lawhold.",
         attack: 1,
-        defense: 50,
-        magicAttack: 0,
+        defense: 10,
+        magicAttack: 1.15,
         magicDefense: 25,
         myHealth: 500,
         isPlaceholder: true,
@@ -643,9 +645,9 @@ characters = {
         className: "Lamplighter",
         description: "A Lamplighter from Lumenhall.",
         attack: 1,
-        defense: 50,
-        magicAttack: 0,
-        magicDefense: 25,
+        defense: 10,
+        magicAttack: 1,
+        magicDefense: 15,
         myHealth: 500,
         isPlaceholder: true,
         abilities: [abilities.heal, abilities.curse, abilities.enhance, abilities.vigorate],
@@ -709,13 +711,30 @@ characters = {
         description: "It magics.",
         attack: 1,
         defense: 50,
-        magicAttack: 0,
+        magicAttack: 0.85,
         magicDefense: 25,
         myHealth: 500,
         isPlaceholder: true,
         abilities: [abilities.enemyFireball, abilities.enemyFireballAoe, abilities.hex],
         sprite: characterSprites.enemy4,
         headshot: headshotSprites.enemy4
+    },
+	/// @doc-characters-character Boss
+	boss: {
+        name: "placeholder",
+        village: "Boss Lair",
+        className: "Boss",
+        description: "The final boss.",
+        isBoss: true,
+        attack: 0.9,
+        defense: 20,
+        magicAttack: 0.9,
+        magicDefense: 20,
+        myHealth: 1400,
+        isPlaceholder: true,
+        abilities: [abilities.slam, abilities.cleave, abilities.enemyFireballAoe, abilities.hex],
+        sprite: characterSprites.boss,
+        headshot: headshotSprites.boss
     }
 	
 };
@@ -799,19 +818,15 @@ villages = {
 	/// @doc-villages-village Boss
     boss: {
         name: "Boss Lair",
-		icon: spr_mountainIcon,
+        icon: spr_mountainIcon,
 		backgroundSprite: spr_mountainPeakBackground,
-        backgroundX: 1020,
+		backgroundX: 1020,
         backgroundY: 70,
         backgroundScaleX: 0.55,
         backgroundScaleY: 0.55,
-		
         conquered: false,
         team: [
-            characters.condemned,
-            characters.lamplighter,
-            characters.woodsman,
-            characters.apprentice,
+            characters.boss
         ],
     },
 };
