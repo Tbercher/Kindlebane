@@ -6,12 +6,7 @@ if (displayCondition) {
 	if (obj_battleController.hasWon) {
 		sprite_index = obj_gameInfo.dynamicUISprites.winner;
 
-		if (level_completed) {
-			// Click anywhere (or press Space/Enter) to return to the map
-			if (mouse_check_button_pressed(mb_left) || keyboard_check_pressed(vk_space) || keyboard_check_pressed(vk_enter)) {
-				room_goto(map_room);
-			}
-		} else {
+		if (!level_completed) {
 			// Runs once on the frame you win
 			level_completed = true;
 			complete_level(global.current_level);
@@ -25,7 +20,7 @@ if (displayCondition) {
 			}
 		}
 	} else {
-		// Player lost: show the lose screen and stay here
+		// Player lost: show the lose screen and wait for a button.
 		sprite_index = obj_gameInfo.dynamicUISprites.loser;
 	}
 } else {

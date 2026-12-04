@@ -745,13 +745,7 @@ function handleWin(){
 		return;
 	}
 
-	//Progress to narrative room
-	if (hasNarrativeSceneRemaining()) {
-	    room_goto(narrative_room);
-	}
-	else {
-	    room_goto(map_room);
-	}
+	// Keep the victory result visible in the battle room until the player chooses Continue.
 }
 
 function handleLose(){
