@@ -5,9 +5,9 @@ switch (room) {
 
     case battle_room:
         if (instance_exists(obj_gameInfo) && obj_gameInfo.currentVillage == "boss") {
-            play_music(final_boss_music, 1.0); // Replace with your boss battle track
+            play_music(final_boss_music, 0.25); // Replace with your boss battle track
         } else {
-            play_music(combat_music, 1.0);
+            play_music(combat_music, 0.25);
         }
         break;
 
