@@ -388,7 +388,7 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         isVigorate: true,
-        healAmount: 100,
+        healAmount: 220,
         sprite: abilitySprites.vigorate,
 		splashSprite: abilitySplashSprites.vigorate,
 		splashX: 960,
