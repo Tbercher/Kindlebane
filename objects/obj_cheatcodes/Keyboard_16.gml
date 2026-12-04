@@ -119,13 +119,34 @@ if (keyboard_check_pressed(ord("U"))){
         init_level_data();
     }
 
+    var _all_villages_unlocked = true;
+
     for (var i = 0; i < array_length(global.levels); i++){
-        if (!global.levels[i].is_boss){
-            global.levels[i].state = LevelState.AVAILABLE;
+        if (!global.levels[i].is_boss
+        && global.levels[i].state == LevelState.LOCKED){
+            _all_villages_unlocked = false;
+            break;
         }
     }
 
-    show_debug_message("Cheat: all non-boss villages unlocked");
+    if (!_all_villages_unlocked){
+        for (var i = 0; i < array_length(global.levels); i++){
+            if (!global.levels[i].is_boss){
+                global.levels[i].state = LevelState.AVAILABLE;
+            }
+        }
+
+        show_debug_message("Cheat: all non-boss villages unlocked");
+    }
+    else {
+        for (var i = 0; i < array_length(global.levels); i++){
+            if (global.levels[i].is_boss){
+                global.levels[i].state = LevelState.AVAILABLE;
+            }
+        }
+
+        show_debug_message("Cheat: boss village unlocked");
+    }
 }
 
 // Next room

@@ -1,3 +1,9 @@
+if (mouse_check_button_pressed(mb_left)) {
+    window_set_cursor(cr_default);
+    room_goto(menu_room_target);
+    exit;
+}
+
 // Auto-scroll (hold Space to fast-forward)
 var _spd = scroll_speed;
 if (keyboard_check(vk_space)) {
