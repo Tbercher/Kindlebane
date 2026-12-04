@@ -1,3 +1,7 @@
+if (!is_undefined(slot) && instance_exists(slot)) {
+    slot.sprite_index = selected ? spr_slotSelected : spr_slotUnselected;
+}
+
 // Handle status updates
 if (newHealth <= 0){
     instance_destroy();

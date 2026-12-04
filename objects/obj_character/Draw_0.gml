@@ -24,35 +24,6 @@ else{
 	draw_self()	
 }
 
-// If the character is selected and it is an enemy, draw a circle to indicate selection
-if (selected){
-    var isAttackingAI = !obj_battleController.isPlayerTurn && isEnemy;
-
-    if (!obj_battleController.isPlayerTurn && isEnemy){
-        aiAttackCharacter = obj_battleController.village.team[obj_battleController.enemyTurnSlot].instance.character;
-    }
-
-
-
-    var ring_color = ((isEnemy || !obj_battleController.isPlayerTurn) && !isAttackingAI) ? c_red : c_orange;
-    var ring_y = y + 115 * 1.43;
-    var pulse = 2 + sin(current_time / 180);
-
-    draw_set_color(ring_color);
-    draw_set_alpha(0.35);
-    draw_ellipse(x - 70 - pulse, ring_y - 16, x + 70 + pulse, ring_y + 16, true);
-    
-
-    draw_set_alpha(0.8);
-    draw_ellipse(x - 64, ring_y - 12, x + 64, ring_y + 12, true);
-
-    draw_set_color(c_white);
-    draw_set_alpha(1);
-
-    gpu_set_blendmode(bm_normal);
-
-}
-
 var character_top_y = y - 175;
 var bar_width = 80;
 var bar_height = 8;

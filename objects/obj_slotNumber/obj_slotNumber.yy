@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_slotNumberPlaceholder",
-    "path":"sprites/spr_slotNumberPlaceholder/spr_slotNumberPlaceholder.yy",
+    "name":"spr_slotUnselected",
+    "path":"sprites/spr_slotUnselected/spr_slotUnselected.yy",
   },
   "spriteMaskId":null,
   "visible":true,

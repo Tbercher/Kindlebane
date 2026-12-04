@@ -45,6 +45,12 @@ function spawnCharacters(){
         // Scale characters to the correct size
         characterInstance.image_xscale = scale * widthStretch;
         characterInstance.image_yscale = scale;
+        if (character.className == "Woodsman"){
+            slot.image_xscale *= 1.5;
+        }
+        else if (character.className == "Apprentice"){
+            slot.image_xscale *= 1.10;
+        }
         character.instance = characterInstance;
         characterInstance.isEnemy = isEnemy;
     }
