@@ -18,8 +18,12 @@ Shift + R - Restarts room\
 Shift + I - Invincibility\
 Shift + N - Enemy Invincibility\
 Shift + H - Drops player health to half\
-Shift + W - Win's room\
-Shift + L - Loses room
+Shift + W - Immediately win the fight\
+Shift + L - Immediately lose the fight\
+Shift + K - Toggles fake AI attacks (kind've like skipping their turn)\
+Shift + U - Unlocks all non-boss villages; pressing it again unlocks the boss village\
+Shift + T - Advances to the next room, if one exists
+
 
 # Theme
 Turn based dark fantasy
