@@ -151,7 +151,7 @@ abilities = {
         lingeringEffectDamage: 20,
         effectType: "bleed",
 		splashSprite: abilitySplashSprites.stab,
-		sound: stab,
+		sound: slash,
 		splashX: 960,
 	    splashY: 300,
 	    splashScale: 0.18

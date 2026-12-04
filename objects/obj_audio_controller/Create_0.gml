@@ -35,3 +35,13 @@ play_music = function(_track, _vol = 1.0) {
 
     current_track = _track;
 };
+
+// Play an ability's sound effect (called from handleDamage)
+play_ability_sound = function(_ability) {
+    if (is_undefined(_ability)) exit;
+
+    if (variable_struct_exists(_ability, "sound") && _ability.sound != noone) {
+        var _sfx = audio_play_sound(_ability.sound, 10, false);
+        audio_sound_pitch(_sfx, random_range(0.95, 1.05));
+    }
+};
