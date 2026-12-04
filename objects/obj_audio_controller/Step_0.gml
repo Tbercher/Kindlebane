@@ -1,40 +1,11 @@
-//apply master volume control
+// Apply master volume control
 audio_master_gain(global.volume);
 
-if (room == main_menu_room && !music_started) {
-	audio_stop_all()
-    audio_sound_gain(main_menu_music, 0, 0);
-    audio_play_sound(main_menu_music, 1, true);
-    audio_sound_gain(main_menu_music, 0.75, 2000);
-    music_started = true;
+// Stop faded-out music instances once they hit silence
+for (var i = array_length(fading_out) - 1; i >= 0; i--) {
+    var inst = fading_out[i];
+    if (!audio_is_playing(inst) || audio_sound_get_gain(inst) <= 0.01) {
+        audio_stop_sound(inst);
+        array_delete(fading_out, i, 1);
+    }
 }
-if (room == options_room && music_started) {
-	// No separate options-room music is currently available.
-	audio_sound_gain(main_menu_music, 0, 1500);
-    music_started = false;
-}
-
-/*
-if (room == battle_room && !music_started) {
-	audio_stop_all()
-    audio_sound_gain(bgm_2, 0, 0);
-    audio_play_sound(bgm_2, 1, true);
-    audio_sound_gain(bgm_2, 0.50, 2000);
-    music_started = true;
-}
-
-if (room == narrative_room && !music_started) {
-	audio_stop_all()
-    audio_sound_gain(bgm_1, 0, 0);
-    audio_play_sound(bgm_1, 1, true);
-    audio_sound_gain(bgm_1, 0.75, 2000);
-    music_started = true;
-}
-
-if (room != battle_room && room != narrative_room && room != main_menu_room && music_started) {
-    audio_sound_gain(bgm_1, 0, 1500); // fade out over 1.5 seconds
-    audio_sound_gain(bgm_2, 0, 1500);
-	audio_sound_gain(bgm_mainMenu, 0, 1500);
-    music_started = false;
-}
-*/
