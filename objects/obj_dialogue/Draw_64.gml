@@ -15,3 +15,12 @@ draw_text(_dx, _dy, _name);
 _dy += 40;
 
 draw_text_ext(_dx, _dy, draw_message, -1, _boxw - _dx * 2);
+
+draw_set_color(c_white);
+draw_set_halign(fa_center);
+draw_set_valign(fa_middle);
+draw_text(gui_w * 0.25, gui_h - 36, "Press SPACE to continue");
+draw_text(gui_w * 0.75, gui_h - 36, "Press S to skip");
+
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);

@@ -1,3 +1,9 @@
+if (keyboard_check_pressed(ord("S"))) {
+    instance_destroy();
+    finishCurrentNarrativeScene();
+    exit;
+}
+
 if (current_message < 0) exit;
 
 var _str = messages[current_message].msg;
