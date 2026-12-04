@@ -1,3 +1,5 @@
+x = (display_get_gui_width() - 200) * 0.5;
+y = display_get_gui_height() * 0.5 + 30;
 var bw = 200;
 var bh = 40;
 var mx = device_mouse_x_to_gui(0);
