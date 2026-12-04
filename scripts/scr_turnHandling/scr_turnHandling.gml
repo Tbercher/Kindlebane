@@ -352,6 +352,11 @@ function calculateSprayDamage(ability, attacker, defender){
 
 function handleDamage(ability, attacker, defender){
 	if (is_undefined(ability) || is_undefined(attacker) || !instance_exists(attacker.instance)) return;
+	
+	// Play the ability's sound effect (covers player, enemy, heals, and buffs)
+	if (instance_exists(obj_audio_controller)) {
+		obj_audio_controller.play_ability_sound(ability);
+	}
 
 	// Decrement kindling for ultimates
 	if (variable_struct_exists(ability, "isUltimate") && ability.isUltimate){

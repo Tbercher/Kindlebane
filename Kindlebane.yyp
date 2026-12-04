@@ -118,6 +118,7 @@
     {"id":{"name":"rock_throw","path":"sounds/rock_throw/rock_throw.yy",},},
     {"id":{"name":"slam","path":"sounds/slam/slam.yy",},},
     {"id":{"name":"slash","path":"sounds/slash/slash.yy",},},
+    {"id":{"name":"stab","path":"sounds/stab/stab.yy",},},
     {"id":{"name":"stonehearth","path":"sounds/stonehearth/stonehearth.yy",},},
     {"id":{"name":"taunt","path":"sounds/taunt/taunt.yy",},},
     {"id":{"name":"spr_apprenticeIdle","path":"sprites/spr_apprenticeIdle/spr_apprenticeIdle.yy",},},
