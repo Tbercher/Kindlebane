@@ -47,40 +47,80 @@ abilitySprites = {
     vigorate: placeholderSprites.placeholderAbilityLamplighter
 };
 
-abilitySplashPlaceholder = spr_apprenticeSlash;
-enemyAbilitySplashPlaceholder = spr_lostHollowMelee;
+var generalApprenticeSplash = {
+    sprite: spr_apprenticeSlash,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+var apprenticeSlashSplash = {
+    sprite: spr_apprenticeSlash,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.4
+};
+var generalWoodsmanSplash = {
+    sprite: spr_woodsmanCharge,
+    splashX: 500,
+    splashY: 400,
+    splashScale: 0.25
+};
+var generalCondemnedSplash = {
+    sprite: spr_condemnedMagicBolt,
+    splashX: 960,
+    splashY: 375,
+    splashScale: 0.15
+};
+var generalLamplighterSplash = {
+    sprite: spr_lamplighterPunch,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.15
+};
+var generalEnemyMeleeSplash = {
+    sprite: spr_lostHollowMelee,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.4
+};
+var generalEnemyMagicSplash = {
+    sprite: spr_lostHollowMelee,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
 
 abilitySplashSprites = {
-	nonSpecific: abilitySplashPlaceholder,
-    apprenticeSlash: spr_apprenticeSlash,
-    flurry: abilitySplashPlaceholder,
-    cleave: abilitySplashPlaceholder,
-    stab: abilitySplashPlaceholder,
-    recklessStrike: abilitySplashPlaceholder,
-    woodsmanDropkick: abilitySplashPlaceholder,
-    charge: spr_woodsmanCharge,
-    counter: abilitySplashPlaceholder,
-    taunt: abilitySplashPlaceholder,
-    battleCry: abilitySplashPlaceholder,
-    magicBolt: abilitySplashPlaceholder,
-    fireBall: abilitySplashPlaceholder,
-    lightningBolt: abilitySplashPlaceholder,
-    spellCharge: abilitySplashPlaceholder,
-    quake: abilitySplashPlaceholder,
-    punch: abilitySplashPlaceholder,
-    heal: abilitySplashPlaceholder,
-    curse: abilitySplashPlaceholder,
-    enhance: abilitySplashPlaceholder,
-    vigorate: abilitySplashPlaceholder,
-    bite: enemyAbilitySplashPlaceholder,
-    enemySlash: enemyAbilitySplashPlaceholder,
-    yeet: enemyAbilitySplashPlaceholder,
-    enemyPunch: enemyAbilitySplashPlaceholder,
-    slam: enemyAbilitySplashPlaceholder,
-    guard: enemyAbilitySplashPlaceholder,
-    enemyFireball: enemyAbilitySplashPlaceholder,
-    enemyFireballAoe: enemyAbilitySplashPlaceholder,
-    hex: enemyAbilitySplashPlaceholder
+	nonSpecific: generalApprenticeSplash,
+    apprenticeSlash: apprenticeSlashSplash,
+    flurry: generalApprenticeSplash,
+    cleave: generalApprenticeSplash,
+    stab: generalApprenticeSplash,
+    recklessStrike: generalApprenticeSplash,
+    woodsmanDropkick: generalWoodsmanSplash,
+    charge: generalWoodsmanSplash,
+    counter: generalWoodsmanSplash,
+    taunt: generalWoodsmanSplash,
+    battleCry: generalWoodsmanSplash,
+    magicBolt: generalCondemnedSplash,
+    fireBall: generalCondemnedSplash,
+    lightningBolt: generalCondemnedSplash,
+    spellCharge: generalCondemnedSplash,
+    quake: generalCondemnedSplash,
+    punch: generalLamplighterSplash,
+    heal: generalLamplighterSplash,
+    curse: generalLamplighterSplash,
+    enhance: generalLamplighterSplash,
+    vigorate: generalLamplighterSplash,
+    bite: generalEnemyMeleeSplash,
+    enemySlash: generalEnemyMeleeSplash,
+    yeet: generalEnemyMeleeSplash,
+    enemyPunch: generalEnemyMeleeSplash,
+    slam: generalEnemyMeleeSplash,
+    guard: generalEnemyMeleeSplash,
+    enemyFireball: generalEnemyMagicSplash,
+    enemyFireballAoe: generalEnemyMagicSplash,
+    hex: generalEnemyMagicSplash
 }
 
 // Attack values for abilities with spray so that spray value can be calculated arithmetically
@@ -102,12 +142,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.apprenticeSlash,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.apprenticeSlash,
 		sound: slash,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
     /// @doc-abilities-ability Flurry
     flurry: {
@@ -118,11 +154,8 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.flurry,
-		splashSprite: abilitySplashSprites.flurry,
+		splash: abilitySplashSprites.flurry,
 		sound: flurry,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Cleave
     cleave: {
@@ -133,11 +166,8 @@ abilities = {
         magicAttack: 0,
         spray: floor(_cleaveAttack * 0.75),
         sprite: abilitySprites.cleave,
-		splashSprite: abilitySplashSprites.cleave,
+		splash: abilitySplashSprites.cleave,
 		sound: cleave,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Stab
     stab: {
@@ -150,11 +180,8 @@ abilities = {
         sprite: abilitySprites.stab,
         lingeringEffectDamage: 20,
         effectType: "bleed",
-		splashSprite: abilitySplashSprites.stab,
+		splash: abilitySplashSprites.stab,
 		sound: slash,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Reckless Strike
     recklessStrike: {
@@ -167,11 +194,8 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.recklessStrike,
         lowersDefense: true,
-		splashSprite: abilitySplashSprites.recklessStrike,
+		splash: abilitySplashSprites.recklessStrike,
 		sound: reckless_strike,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Dropkick
     woodsmanDropkick: {
@@ -182,11 +206,8 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.woodsmanDropkick,
-		splashSprite: abilitySplashSprites.woodsmanDropkick,
+		splash: abilitySplashSprites.woodsmanDropkick,
 		sound: dropkick,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Charge
     charge: {
@@ -198,11 +219,8 @@ abilities = {
         spray: _chargeAttack * 0.5,
         sprite: abilitySprites.charge,
         stuns: true,
-		splashSprite: abilitySplashSprites.charge,
+		splash: abilitySplashSprites.charge,
 		sound: charge,
-		splashX: 500,
-	    splashY: 400,
-	    splashScale: 0.25
     },
     /// @doc-abilities-ability Counter
     counter: {
@@ -214,11 +232,8 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.counter,
         isCounter: true,
-		splashSprite: abilitySplashSprites.counter,
+		splash: abilitySplashSprites.counter,
 		sound: counter,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Taunt
     taunt: {
@@ -230,11 +245,8 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.taunt,
         taunts: true,
-		splashSprite: abilitySplashSprites.taunt,
+		splash: abilitySplashSprites.taunt,
 		sound: taunt,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Battle Cry
     battleCry: {
@@ -247,11 +259,8 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.battleCry,
         tauntsAll: true,
-		splashSprite: abilitySplashSprites.battleCry,
+		splash: abilitySplashSprites.battleCry,
 		sound: battlecry,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Magic Bolt
     magicBolt: {
@@ -262,11 +271,8 @@ abilities = {
         magicAttack: 50,
         spray: 0,
         sprite: abilitySprites.magicBolt,
-		splashSprite: abilitySplashSprites.magicBolt,
+		splash: abilitySplashSprites.magicBolt,
 		sound: magic_bolt,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Fire Ball
     fireBall: {
@@ -279,11 +285,8 @@ abilities = {
         sprite: abilitySprites.fireBall,
         lingeringEffectDamage: 30,
         effectType: "burn",
-		splashSprite: abilitySplashSprites.fireBall,
+		splash: abilitySplashSprites.fireBall,
 		sound: fireball,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Lightning Bolt
     lightningBolt: {
@@ -294,11 +297,8 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         sprite: abilitySprites.lightningBolt,
-		splashSprite: abilitySplashSprites.lightningBolt,
+		splash: abilitySplashSprites.lightningBolt,
 		sound: lightning_bolt,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Spell Charge
     spellCharge: {
@@ -310,11 +310,8 @@ abilities = {
         spray: 0,
         sprite: abilitySprites.spellCharge,
         spellCharge: true,
-		splashSprite: abilitySplashSprites.spellCharge,
+		splash: abilitySplashSprites.spellCharge,
 		sound: chargeup,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Quake
     quake: {
@@ -327,11 +324,8 @@ abilities = {
         magicAttack: _quakeMagicAttack,
         sprite: abilitySprites.quake,
         stuns: true,
-		splashSprite: abilitySplashSprites.quake,
+		splash: abilitySplashSprites.quake,
 		sound: quake,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Punch
     punch: {
@@ -342,11 +336,8 @@ abilities = {
         magicAttack: 0,
         spray: 0,
         sprite: abilitySprites.punch,
-		splashSprite: abilitySplashSprites.punch,
+		splash: abilitySplashSprites.punch,
 		sound: punch,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Heal
     heal: {
@@ -359,11 +350,8 @@ abilities = {
         healAmount: 150,
         isHeal: true,
         sprite: abilitySprites.heal,
-		splashSprite: abilitySplashSprites.heal,
+		splash: abilitySplashSprites.heal,
 		sound: heal,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Curse
     curse: {
@@ -375,11 +363,8 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.curse,
+		splash: abilitySplashSprites.curse,
 		sound: curse,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Enhance
     enhance: {
@@ -391,11 +376,8 @@ abilities = {
         spray: 0,
         isEnhance: true,
         sprite: abilitySprites.enhance,
-		splashSprite: abilitySplashSprites.enhance,
+		splash: abilitySplashSprites.enhance,
 		sound: enhance,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
     /// @doc-abilities-ability Vigorate
     vigorate: {
@@ -409,11 +391,8 @@ abilities = {
         isVigorate: true,
         healAmount: 220,
         sprite: abilitySprites.vigorate,
-		splashSprite: abilitySplashSprites.vigorate,
+		splash: abilitySplashSprites.vigorate,
 		sound: invigorate,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
 		
     },
 	 /// @doc-abilities-ability bite
@@ -427,12 +406,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.bite,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.bite,
 		sound: bite,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	 /// @doc-abilities-ability enemySlash
     enemySlash: {
@@ -445,12 +420,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.enemySlash,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.enemySlash,
 		sound: slash,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	 /// @doc-abilities-ability yeet
     yeet: {
@@ -463,12 +434,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.yeet,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.yeet,
 		sound: rock_throw,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	 /// @doc-abilities-ability enemyPunch
     enemyPunch: {
@@ -481,12 +448,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.enemyPunch,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.enemyPunch,
 		sound: punch,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	 /// @doc-abilities-ability Slam
     slam: {
@@ -499,12 +462,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.slam,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.slam,
 		sound: slam,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	 /// @doc-abilities-ability guard
     guard: {
@@ -518,12 +477,8 @@ abilities = {
 
         sprite: abilitySprites.apprenticeSlash,
 		//splash art for the ability
-		splashSprite: abilitySplashSprites.guard,
-		//art location and scale settings for each splash image
+		splash: abilitySplashSprites.guard,
 		sound: taunt,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.4
     },
 	/// @doc-abilities-ability enemyFireball
     enemyFireball: {
@@ -536,11 +491,8 @@ abilities = {
         lingeringEffectDamage: 15,
         effectType: "burn",
         sprite: abilitySprites.fireBall,
-        splashSprite: abilitySplashSprites.enemyFireball,
+        splash: abilitySplashSprites.enemyFireball,
 		sound: fireball,
-        splashX: 960,
-        splashY: 300,
-        splashScale: 0.18
     },
 	/// @doc-abilities-ability enemyFireballAoe
     enemyFireballAoe: {
@@ -551,11 +503,8 @@ abilities = {
         magicAttack: 70,
         spray: 45,
         sprite: abilitySprites.fireBall,
-        splashSprite: abilitySplashSprites.enemyFireballAoe,
+        splash: abilitySplashSprites.enemyFireballAoe,
 		sound:fireball,
-        splashX: 960,
-        splashY: 300,
-        splashScale: 0.18
     },
 	/// @doc-abilities-ability Hex
     hex: {
@@ -567,11 +516,8 @@ abilities = {
         spray: 0,
         isCurse: true,
         sprite: abilitySprites.curse,
-		splashSprite: abilitySplashSprites.hex,
+		splash: abilitySplashSprites.hex,
 		sound: curse,
-		splashX: 960,
-	    splashY: 300,
-	    splashScale: 0.18
     },
 }
 

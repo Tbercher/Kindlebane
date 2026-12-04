@@ -4,6 +4,11 @@ if (is_undefined(info) && instance_exists(obj_gameInfo)) {
     playerTeam = variable_clone(obj_gameInfo.playerTeam);
     village = variable_clone(info.villages[$ obj_gameInfo.currentVillage]);
     spawnCharacters();
+
+    if (obj_gameInfo.currentVillage == "stonehearth"
+        && !instance_exists(obj_battleTutorial)) {
+        instance_create_layer(0, 0, "NonBaseObjects", obj_battleTutorial);
+    }
 }
 
 if (!is_undefined(info)) {

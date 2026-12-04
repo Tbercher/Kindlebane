@@ -22,15 +22,16 @@ function playAbilitySplash(character, ability) {
     animationManager.character = character;
     animationManager.ability = ability;
 
-    animationManager.splashSprite = ability.splashSprite;
+    var splash = ability.splash;
 
+    animationManager.splashSprite = splash.sprite;
 
 	animationManager.splashX =
-	    -sprite_get_width(ability.splashSprite)
-	    * ability.splashScale;
+	    -sprite_get_width(splash.sprite)
+	    * splash.splashScale;
 
 	animationManager.splashTargetX =
-	    ability.splashX;
+	    splash.splashX;
 }
 
 /// Updates the ability splash animation each frame.
@@ -141,14 +142,15 @@ function drawAbilitySplash() {
     // Draw splash artwork.
     if (!is_undefined(animationManager.splashSprite)
     && !is_undefined(animationManager.ability)) {
+        var splash = animationManager.ability.splash;
 
         draw_sprite_ext(
             animationManager.splashSprite,
             0,
             animationManager.splashX,
-            animationManager.ability.splashY,
-            animationManager.ability.splashScale,
-            animationManager.ability.splashScale,
+            splash.splashY,
+            splash.splashScale,
+            splash.splashScale,
             0,
             c_white,
             1

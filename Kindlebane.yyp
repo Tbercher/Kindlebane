@@ -47,6 +47,7 @@
     {"id":{"name":"obj_audio_controller","path":"objects/obj_audio_controller/obj_audio_controller.yy",},},
     {"id":{"name":"obj_battleAnimationManager","path":"objects/obj_battleAnimationManager/obj_battleAnimationManager.yy",},},
     {"id":{"name":"obj_battleController","path":"objects/obj_battleController/obj_battleController.yy",},},
+    {"id":{"name":"obj_battleTutorial","path":"objects/obj_battleTutorial/obj_battleTutorial.yy",},},
     {"id":{"name":"obj_character","path":"objects/obj_character/obj_character.yy",},},
     {"id":{"name":"obj_cheatcodes","path":"objects/obj_cheatcodes/obj_cheatcodes.yy",},},
     {"id":{"name":"obj_clickable","path":"objects/obj_clickable/obj_clickable.yy",},},
