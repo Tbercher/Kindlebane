@@ -76,6 +76,16 @@ Turn based dark fantasy
 
 ["Dirt Pound" by Bitbeast (Freesound)](https://pixabay.com/sound-effects/film-special-effects-dirt-pound-107984/) via Pixabay (Pixabay Content License)
 
+["Gregorian 100 BPM A Minor" by Darren_Hirst](https://pixabay.com/sound-effects/musical-gregorian-100-bpm-a-minor-399638/) via Pixabay (Pixabay Content License)
+
+["intense fantasy soundtrack" by SamuelFJohanns](https://pixabay.com/sound-effects/musical-intense-fantasy-soundtrack-201079/) via Pixabay (Pixabay Content License)
+
+["Mystic Forest Ambient" by szegvari (Freesound)](https://pixabay.com/sound-effects/horror-mystic-forest-ambient-23812/) via Pixabay (Pixabay Content License)
+
+["Black Castle" by mavopix](https://pixabay.com/sound-effects/film-special-effects-black-castle-159866/) via Pixabay (Pixabay Content License)
+
+["Epic - Epic Battle" by YevhenAstafiev](https://pixabay.com/music/orchestral-epic-epic-battle-607250/) via Pixabay (Pixabay Content License)
+
 
 
 
