@@ -4,7 +4,7 @@ if (instance_number(obj_gameInfo) > 1) {
 }
 
 show_debug_message("GAMEINFO CREATE START");
-kindling = 60;
+kindling = 100;
 
 // Placeholder Sprites
 placeholderSprites = {
@@ -389,7 +389,7 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         isVigorate: true,
-        healAmount: 220,
+        healAmount: 250,
         sprite: abilitySprites.vigorate,
 		splash: abilitySplashSprites.vigorate,
 		sound: invigorate,
