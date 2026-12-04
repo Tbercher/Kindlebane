@@ -365,7 +365,7 @@ abilities = {
         magicAttack: 150,
         spray: 0,
         isVigorate: true,
-        healAmount: 100,
+        healAmount: 220,
         sprite: abilitySprites.vigorate,
 		splashSprite: abilitySplashSprites.apprenticeSlash,
 		splashX: 960,
@@ -373,6 +373,157 @@ abilities = {
 	    splashScale: 0.18
 		
     },
+<<<<<<< Updated upstream
+=======
+	 /// @doc-abilities-ability bite
+    bite: {
+        name: "bite",
+        description: "Chomp.",
+        cost: 0,
+        attack: 55,
+        magicAttack: 0,
+        spray: 0,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.bite,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	 /// @doc-abilities-ability enemySlash
+    enemySlash: {
+        name: "Slash",
+        description: "A basic physical attack with a sword.",
+        cost: 0,
+        attack: 70,
+        magicAttack: 0,
+        spray: 0,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.enemySlash,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	 /// @doc-abilities-ability yeet
+    yeet: {
+        name: "Yeet",
+        description: "Throwing a rock.",
+        cost: 0,
+        attack: 65,
+        magicAttack: 0,
+        spray: 0,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.yeet,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	 /// @doc-abilities-ability enemyPunch
+    enemyPunch: {
+        name: "Punch",
+        description: "A basic punch.",
+        cost: 0,
+        attack: 50,
+        magicAttack: 0,
+        spray: 0,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.enemyPunch,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	 /// @doc-abilities-ability Slam
+    slam: {
+        name: "slam",
+        description: "A body slam.",
+        cost: 0,
+        attack: 90,
+        magicAttack: 0,
+        spray: 0,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.slam,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	 /// @doc-abilities-ability guard
+    guard: {
+        name: "Guard",
+        description: "A basic physical guard.",
+        cost: 0,
+        attack: 0,
+        magicAttack: 0,
+        spray: 0,
+		taunts: true,
+
+        sprite: abilitySprites.apprenticeSlash,
+		//splash art for the ability
+		splashSprite: abilitySplashSprites.guard,
+		//art location and scale settings for each splash image
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.4
+    },
+	/// @doc-abilities-ability enemyFireball
+	enemyFireball: {
+        name: "Fireball",
+        description: "Shoots a single fireball.",
+        cost: 0,
+        attack: 0,
+        magicAttack: 75,
+        spray: 0,
+        lingeringEffectDamage: 15,
+        effectType: "burn",
+        sprite: abilitySprites.fireBall,
+        splashSprite: abilitySplashSprites.enemyFireball,
+        splashX: 960,
+        splashY: 300,
+        splashScale: 0.18
+    },
+	/// @doc-abilities-ability enemyFireballAoe
+	enemyFireballAoe: {
+        name: "Fireball Aoe",
+        description: "Shoots a fireball that splashes onto adjacent targets.",
+        cost: 0,
+        attack: 0,
+        magicAttack: 70,
+        spray: 45,
+        sprite: abilitySprites.fireBall,
+        splashSprite: abilitySplashSprites.enemyFireballAoe,
+        splashX: 960,
+        splashY: 300,
+        splashScale: 0.18
+    },
+	/// @doc-abilities-ability Hex
+    hex: {
+        name: "Hex",
+        description: "Hexa a single target and reduces its defences for 1 turn.",
+        cost: 0,
+        attack: 0,
+        magicAttack: 100,
+        spray: 0,
+        isCurse: true,
+        sprite: abilitySprites.curse,
+		splashSprite: abilitySplashSprites.hex,
+		splashX: 960,
+	    splashY: 300,
+	    splashScale: 0.18
+    },
+>>>>>>> Stashed changes
 }
 
 characterSprites = {
@@ -411,10 +562,10 @@ characters = {
         className: "Apprentice",
         description: "A sword-wielding apprentice.",
         attack: 1,
-        defense: 50,
+        defense: 15,
         magicAttack: 1, // Testing magic attack
         // magicAttack: 0, // Actual magic attack
-        magicDefense: 50,
+        magicDefense: 15,
         myHealth: 500,
         isPlaceholder: true,
         weapon: "Sword",
@@ -431,7 +582,7 @@ characters = {
         className: "Woodsman",
         description: "A shield-bearing woodsman.",
         attack: 1,
-        defense: 50,
+        defense: 25,
         magicAttack: 0,
         magicDefense: 25,
         myHealth: 500,
@@ -451,8 +602,8 @@ characters = {
         className: "Condemned",
         description: "A Condemned survivor from Lawhold.",
         attack: 1,
-        defense: 50,
-        magicAttack: 0,
+        defense: 10,
+        magicAttack: 1.15,
         magicDefense: 25,
         myHealth: 500,
         isPlaceholder: true,
@@ -468,8 +619,8 @@ characters = {
         className: "Lamplighter",
         description: "A Lamplighter from Lumenhall.",
         attack: 1,
-        defense: 50,
-        magicAttack: 0,
+        defense: 10,
+        magicAttack: 1,
         magicDefense: 25,
         myHealth: 500,
         isPlaceholder: true,
@@ -477,6 +628,73 @@ characters = {
         ultimate: abilities.vigorate,
         sprite: characterSprites.lamplighter,
         headshot: headshotSprites.lamplighter
+<<<<<<< Updated upstream
+=======
+    },
+	/// @doc-characters-character Enemy1
+    enemy1: {
+        name: "Enemy1",
+        village: "",
+        className: "firstEnemy",
+        description: "It bites and slashes.",
+        attack: 1,
+        defense: 50,
+        magicAttack: 0,
+        magicDefense: 25,
+        myHealth: 500,
+        isPlaceholder: true,
+        abilities: [abilities.bite, abilities.enemySlash],
+        sprite: characterSprites.enemy1,
+        headshot: headshotSprites.enemy1
+    },
+	/// @doc-characters-character Enemy2
+    enemy2: {
+        name: "Enemy2",
+        village: "",
+        className: "secondEnemy",
+        description: "throws rock.",
+        attack: 1,
+        defense: 50,
+        magicAttack: 0,
+        magicDefense: 25,
+        myHealth: 500,
+        isPlaceholder: true,
+        abilities: [abilities.yeet],
+        sprite: characterSprites.enemy2,
+        headshot: headshotSprites.enemy2
+    },
+	/// @doc-characters-character Enemy3
+    enemy3: {
+        name: "Enemy3",
+        village: "",
+        className: "thirdEnemy",
+        description: "It tanks.",
+        attack: 1,
+        defense: 50,
+        magicAttack: 0,
+        magicDefense: 25,
+        myHealth: 500,
+        isPlaceholder: true,
+        abilities: [abilities.enemyPunch, abilities.slam, abilities.guard],
+        sprite: characterSprites.enemy3,
+        headshot: headshotSprites.enemy3
+    },
+	/// @doc-characters-character Enemy4
+    enemy4: {
+        name: "Enemy4",
+        village: "",
+        className: "fourthEnemy",
+        description: "It magics.",
+        attack: 1,
+        defense: 50,
+        magicAttack: 0.85,
+        magicDefense: 25,
+        myHealth: 500,
+        isPlaceholder: true,
+        abilities: [abilities.enemyFireball, abilities.enemyFireballAoe, abilities.hex],
+        sprite: characterSprites.enemy4,
+        headshot: headshotSprites.enemy4
+>>>>>>> Stashed changes
     }
 };
 
