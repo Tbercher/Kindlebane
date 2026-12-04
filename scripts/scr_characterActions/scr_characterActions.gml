@@ -13,15 +13,19 @@ function spawnCharacters(){
         // Find the character corresponding to the slot number
         if (!isEnemy){
             if (slotNumber > array_length(obj_battleController.playerTeam.members)) {
+                slot.visible = false;
                 continue; // Skip if the slot number exceeds the number of player team members
             }
+            slot.visible = true;
             var sourceCharacter = obj_battleController.playerTeam.members[slotNumber - 1];
             character = variable_clone(sourceCharacter);
             obj_battleController.playerTeam.members[slotNumber - 1] = character; // Update the player team member with the cloned character
         } else {
             if (slotNumber > array_length(obj_battleController.village.team)) {
+                slot.visible = false;
                 continue; // Skip if the slot number exceeds the number of enemies in the current village
             }
+            slot.visible = true;
             var sourceCharacter = obj_battleController.village.team[slotNumber - 1];
             character = variable_clone(sourceCharacter);
             obj_battleController.village.team[slotNumber - 1] = character; // Update the village team member with the cloned character
@@ -35,6 +39,7 @@ function spawnCharacters(){
         var scale = targetHeight / sprite_get_height(character.sprite);
         var spawnX = slot.x + offsetX;
         var spawnY = slot.y - ((sprite_get_height(character.sprite) * scale) / 2);
+        slot.x = spawnX;
 
         // Spawn a character at the slot's position
         var characterInstance = instance_create_layer(spawnX, spawnY, "NonBaseObjects", obj_character, {
