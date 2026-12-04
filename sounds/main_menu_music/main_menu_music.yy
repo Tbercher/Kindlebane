@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":96.94041,
+  "duration":79.53599,
   "exportDir":"",
   "name":"main_menu_music",
   "parent":{
