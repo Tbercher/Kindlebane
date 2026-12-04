@@ -52,6 +52,7 @@
     {"id":{"name":"obj_clickable","path":"objects/obj_clickable/obj_clickable.yy",},},
     {"id":{"name":"obj_confirm","path":"objects/obj_confirm/obj_confirm.yy",},},
     {"id":{"name":"obj_credits","path":"objects/obj_credits/obj_credits.yy",},},
+    {"id":{"name":"obj_creditsController","path":"objects/obj_creditsController/obj_creditsController.yy",},},
     {"id":{"name":"obj_dialogue","path":"objects/obj_dialogue/obj_dialogue.yy",},},
     {"id":{"name":"obj_fullscreenToggle_Button","path":"objects/obj_fullscreenToggle_Button/obj_fullscreenToggle_Button.yy",},},
     {"id":{"name":"obj_gameInfo","path":"objects/obj_gameInfo/obj_gameInfo.yy",},},

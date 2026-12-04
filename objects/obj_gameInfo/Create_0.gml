@@ -803,7 +803,7 @@ villages = {
 		icon: spr_lumenhallIcon,
 		backgroundSprite: spr_lumenhallBackground,
         backgroundX: 1020,
-        backgroundY: 70,
+        backgroundY: 0,
         backgroundScaleX: 0.55,
         backgroundScaleY: 0.55,
 		
@@ -820,7 +820,7 @@ villages = {
         name: "Boss Lair",
         icon: spr_mountainIcon,
 		backgroundSprite: spr_mountainPeakBackground,
-		backgroundX: 1020,
+		backgroundX: 800,
         backgroundY: 70,
         backgroundScaleX: 0.55,
         backgroundScaleY: 0.55,
