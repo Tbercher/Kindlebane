@@ -48,80 +48,244 @@ abilitySprites = {
     vigorate: placeholderSprites.placeholderAbilityLamplighter
 };
 
-var generalApprenticeSplash = {
-    sprite: spr_apprenticeSlash,
+var slashSplash = {
+    sprite: spr_apprenticeCleave,
     splashX: 960,
-    splashY: 300,
-    splashScale: 0.18
+    splashY: 380,
+    splashScale: 0.55
 };
-var apprenticeSlashSplash = {
-    sprite: spr_apprenticeSlash,
+
+var flurrySplash = {
+    sprite: spr_apprenticeFlurry,
     splashX: 960,
-    splashY: 300,
-    splashScale: 0.4
+    splashY: 360,
+    splashScale: 0.45
 };
-var generalWoodsmanSplash = {
+
+var cleaveSplash = {
+    sprite: spr_apprenticeCleave,
+    splashX: 960,
+    splashY: 410,
+    splashScale: 0.55
+};
+
+var stabSplash = {
+    sprite: spr_apprenticeStab,
+    splashX: 960,
+    splashY: 420,
+    splashScale: 0.55
+};
+
+var recklessStrikeSplash = {
+    sprite: spr_apprenticeRecklessStrike,
+    splashX: 960,
+    splashY: 340,
+    splashScale: 0.35
+};
+
+var woodsmanDropkickSplash = {
     sprite: spr_woodsmanCharge,
-    splashX: 500,
-    splashY: 400,
-    splashScale: 0.25
-};
-var generalCondemnedSplash = {
-    sprite: spr_condemnedMagicBolt,
-    splashX: 960,
-    splashY: 375,
-    splashScale: 0.15
-};
-var generalLamplighterSplash = {
-    sprite: spr_lamplighterPunch,
-    splashX: 960,
-    splashY: 300,
-    splashScale: 0.15
-};
-var generalEnemyMeleeSplash = {
-    sprite: spr_lostHollowMelee,
-    splashX: 960,
-    splashY: 300,
-    splashScale: 0.4
-};
-var generalEnemyMagicSplash = {
-    sprite: spr_lostHollowMelee,
     splashX: 960,
     splashY: 300,
     splashScale: 0.18
 };
 
+var chargeSplash = {
+    sprite: spr_woodsmanCharge,
+    splashX: 960,
+    splashY: 350,
+    splashScale: 0.5
+};
+
+var counterSplash = {
+    sprite: spr_woodsmanCounter,
+    splashX: 960,
+    splashY: 350,
+    splashScale: 0.5
+};
+
+var tauntSplash = {
+    sprite: spr_woodsmanTaunt,
+    splashX: 960,
+    splashY: 480,
+    splashScale: 0.35
+};
+
+var battleCrySplash = {
+    sprite: spr_woodsmanBattleCry,
+    splashX: 960,
+    splashY: 350,
+    splashScale: 0.5
+};
+
+var magicBoltSplash = {
+    sprite: spr_condemnedBolt,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.5
+};
+
+var fireBallSplash = {
+    sprite: spr_condemnedBolt,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.5
+};
+
+var lightningBoltSplash = {
+    sprite: spr_condemnedLightning,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.5
+};
+
+var spellChargeSplash = {
+    sprite: spr_condemnedChargeUp,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.55
+};
+
+var quakeSplash = {
+    sprite: spr_condemnedQuake,
+    splashX: 960,
+    splashY: 250,
+    splashScale: 0.5
+};
+
+var punchSplash = {
+    sprite: spr_lamplighterCurse,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.55
+};
+
+var healSplash = {
+    sprite: spr_lamplighterHeal,
+    splashX: 960,
+    splashY: 250,
+    splashScale: 0.45
+};
+
+var curseSplash = {
+    sprite: spr_lamplighterCurse,
+    splashX: 960,
+    splashY: 550,
+    splashScale: 0.55
+};
+
+var enhanceSplash = {
+    sprite: spr_lamplighterEnhance,
+    splashX: 960,
+    splashY: 330,
+    splashScale: 0.43
+};
+
+var vigorateSplash = {
+    sprite: spr_lamplighterInvigorate,
+    splashX: 960,
+    splashY: 350,
+    splashScale: 0.35
+};
+
+
+// Enemy attack art has not been added to the game yet.
+var biteSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var enemySlashSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var yeetSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var enemyPunchSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var slamSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var guardSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var enemyFireballSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var enemyFireballAoeSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+var hexSplash = {
+    sprite: spr_lostHollowAttack,
+    splashX: 960,
+    splashY: 300,
+    splashScale: 0.18
+};
+
+
+
 abilitySplashSprites = {
-	nonSpecific: generalApprenticeSplash,
-    apprenticeSlash: apprenticeSlashSplash,
-    flurry: generalApprenticeSplash,
-    cleave: generalApprenticeSplash,
-    stab: generalApprenticeSplash,
-    recklessStrike: generalApprenticeSplash,
-    woodsmanDropkick: generalWoodsmanSplash,
-    charge: generalWoodsmanSplash,
-    counter: generalWoodsmanSplash,
-    taunt: generalWoodsmanSplash,
-    battleCry: generalWoodsmanSplash,
-    magicBolt: generalCondemnedSplash,
-    fireBall: generalCondemnedSplash,
-    lightningBolt: generalCondemnedSplash,
-    spellCharge: generalCondemnedSplash,
-    quake: generalCondemnedSplash,
-    punch: generalLamplighterSplash,
-    heal: generalLamplighterSplash,
-    curse: generalLamplighterSplash,
-    enhance: generalLamplighterSplash,
-    vigorate: generalLamplighterSplash,
-    bite: generalEnemyMeleeSplash,
-    enemySlash: generalEnemyMeleeSplash,
-    yeet: generalEnemyMeleeSplash,
-    enemyPunch: generalEnemyMeleeSplash,
-    slam: generalEnemyMeleeSplash,
-    guard: generalEnemyMeleeSplash,
-    enemyFireball: generalEnemyMagicSplash,
-    enemyFireballAoe: generalEnemyMagicSplash,
-    hex: generalEnemyMagicSplash
+	nonSpecific: slashSplash,
+	apprenticeSlash: slashSplash,
+	flurry: flurrySplash,
+	cleave: cleaveSplash,
+	stab: stabSplash,
+	recklessStrike: recklessStrikeSplash,
+	woodsmanDropkick: woodsmanDropkickSplash,
+	charge: chargeSplash,
+	counter: counterSplash,
+	taunt: tauntSplash,
+	battleCry: battleCrySplash,
+	magicBolt: magicBoltSplash,
+	fireBall: fireBallSplash,
+	lightningBolt: lightningBoltSplash,
+	spellCharge: spellChargeSplash,
+	quake: quakeSplash,
+	punch: punchSplash,
+	heal: healSplash,
+	curse: curseSplash,
+	enhance: enhanceSplash,
+	vigorate: vigorateSplash,
+	bite: biteSplash,
+	enemySlash: enemySlashSplash,
+	yeet: yeetSplash,
+	enemyPunch: enemyPunchSplash,
+	slam: slamSplash,
+	guard: guardSplash,
+	enemyFireball: enemyFireballSplash,
+	enemyFireballAoe: enemyFireballAoeSplash,
+	hex: hexSplash
 }
 
 // Attack values for abilities with spray so that spray value can be calculated arithmetically
@@ -531,7 +695,7 @@ characterSprites = {
     enemy2: spr_lostHollowIdle,
     enemy3: spr_lostHollowIdle,
     enemy4: spr_lostHollowIdle,
-    boss: spr_lostHollowIdle // Swap with boss sprite
+    boss: spr_boss
 };
 	
 dialogueSprites = {
@@ -552,7 +716,7 @@ headshotSprites = {
     enemy2: spr_lostHollowIdle,
     enemy3: spr_lostHollowIdle,
     enemy4: spr_lostHollowIdle,
-    boss: spr_lostHollowIdle // Swap with boss portrait
+    boss: spr_boss // Swap with boss portrait
 };
 
 // PLEASE NOTE THAT ATTACK VALUES ARE MULTIPLIERS, NOT FLAT DAMAGE VALUES
@@ -1090,7 +1254,120 @@ storyScenes = {
 	            name: "",
 	            msg: "He must continue his search. For... someone. Someone important."
 	        }
-	    ]
+	    ],
+		
+		// village 5
+		[
+		    {
+		        name: "",
+		        msg: "The old man falls to his knees beside the blackened bonfire. For a long while, he says nothing."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "Do you know how many names I carried?"
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "Father. Son. Keeper. Ashbearer."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "When my father burned, they placed the kindling in my hands. When I returned from the darkness, they gave my own kindling to my son."
+		    },
+
+		    {
+		        name: "",
+		        msg: "His gaze drifts to the mountain beyond the black cliffs and dark clouds."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "Generations fed the flame. Not to save themselves. To save strangers they would never meet."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "And when it was my turn to watch my boy burn... I found I no longer believed the world worth the price."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The wind howls through the peak. Somewhere below, distant bonfires flicker against the darkness."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "I was tired."
+		    },
+
+		    {
+		        name: "",
+		        msg: "He places a trembling hand upon the cold bonfire."
+		    },
+
+		    {
+		        name: "Old Man",
+		        msg: "That is all."
+		    },
+
+		    {
+		        name: "",
+		        msg: "His hand slips away."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The last Keeper's breathe slips away like a dying flame. He is no more."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Silence settles over the mountain."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The kindling remains."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Small. Frail. Barely enough to kindle a campfire, let alone hold back the darkness of an entire mountain."
+		    },
+
+		    {
+		        name: "",
+		        msg: "Yet it still burns."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The woodsman places the old man's kindling on the cold stones of the empty brazier."
+		    },
+
+		    {
+		        name: "Woodsman",
+		        msg: "Let him rest.. We will have to find our own kindling from now on. They have served enough."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The others nod in solemn agreement and together, they turn and go back down the mountain."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The villages are lit once more. Bonfires bloom across the valley like stars fallen to earth. That light now carries a price. More hefty than many are willing to pay."
+		    },
+
+		    {
+		        name: "",
+		        msg: "The End."
+		    }
+		]
 	],
 
     lamplighter : [
