@@ -1,3 +1,5 @@
+if (pause_open || pause_to_menu) exit;
+
 // Battle room cheats 
 if (room == battle_room){
 

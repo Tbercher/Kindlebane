@@ -1,6 +1,8 @@
+if (!visible) exit;
+
 // Always center horizontally in GUI space
 x = (display_get_gui_width() - slider_width) * 0.5;
-y = display_get_gui_height() * 0.5 - 40;
+y = display_get_gui_height() * slider_y_ratio + slider_y_offset;
 
 var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);

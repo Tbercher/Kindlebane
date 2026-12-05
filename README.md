@@ -5,6 +5,7 @@ Trevor Bercher, Josiah Blanding, Alex Hsieh, Sam Lucas
 
 # Instructions
 Use the mouse to click on buttons within combat and the options and main menu in order to complete the game. 
+Press Escape during the game to pause and open the options overlay. Press Escape again or choose Resume to resume.
 
 # Game Walkthrough
  The player starts by defending the first village Stonehearth, allowing for the player to learn the turn based combat controls and managing their kindling resource against the hollow. As the player clears each village with their team the player gets more kindling and moves along with the narrative as the game progresses. Once all four villages have been won the player can move onto the final boss encounter against the Ashen Keeper. After either defeating the boss or losing all of their party in combat, the player is then taken to the end screen in which they can restart the game or quit.

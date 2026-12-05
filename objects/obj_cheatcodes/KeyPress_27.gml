@@ -4,9 +4,17 @@ if (window_get_fullscreen() && keyboard_check(vk_shift)) {
     exit;
 }
 
-if (room == main_menu_room) {
+if (pause_open) {
+    if (pause_confirm) {
+        cancel_pause_confirmation();
+    }
+    else {
+        close_pause(false);
+    }
+}
+else if (room == main_menu_room) {
     room_goto(options_room);
 }
 else if (room != options_room) {
-    // TODO: Show the in-game options overlay without leaving the current room.
+    open_pause(false);
 }
