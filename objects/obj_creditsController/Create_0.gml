@@ -51,17 +51,35 @@ credits_lines = [
     { text: "Thank you for playing!", type: "header" }
 ];
 
-// Pre-calculate vertical spacing for each line
+draw_set_font(Font1Large);
+
+var _size_factor = 0.7;
 var _offset = 0;
+var _previous_height = 0;
+var _previous_spacing = 0;
 for (var i = 0; i < array_length(credits_lines); i++) {
-    credits_lines[i].y_offset = _offset;
-    switch (credits_lines[i].type) {
-        case "title":   _offset += 110; break;
-        case "header":  _offset += 65;  break;
-        case "name":    _offset += 48;  break;
-        case "sub":     _offset += 44;  break;
-        case "license": _offset += 34;  break;
-        case "space":   _offset += 50;  break;
+    var _line = credits_lines[i];
+    if (_line.type == "space") {
+        _offset += 50 * _size_factor;
+        continue;
     }
+
+    switch (_line.type) {
+        case "title":   _line.scale = 3.0;  _line.spacing = 110; break;
+        case "header":  _line.scale = 1.9;  _line.spacing = 65;  break;
+        case "name":    _line.scale = 1.45; _line.spacing = 48;  break;
+        case "sub":     _line.scale = 1.2;  _line.spacing = 44;  break;
+        case "license": _line.scale = 1.1;  _line.spacing = 34;  break;
+    }
+    _line.scale *= 0.9 * _size_factor;
+    _line.spacing *= _size_factor;
+    _line.height = string_height(_line.text) * _line.scale;
+    if (_previous_spacing > 0) {
+        _offset += max(_previous_spacing, (_previous_height + _line.height) * 0.5 + 12 * _size_factor);
+    }
+    _line.y_offset = _offset;
+    _previous_height = _line.height;
+    _previous_spacing = _line.spacing;
 }
-total_height = _offset;
+total_height = _offset + _previous_height * 0.5;
+draw_set_font(-1);
