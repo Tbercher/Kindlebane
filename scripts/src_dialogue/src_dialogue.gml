@@ -74,6 +74,12 @@ function finishCurrentNarrativeScene()
 {
     obj_gameInfo.storySceneIndex += 1;
 
+    if (!hasNarrativeSceneRemaining())
+    {
+        room_goto(credits_room);
+        return;
+    }
+
     room_goto(map_room);
 }
 
